@@ -79,13 +79,104 @@ export const EXERCISES: ExerciseDef[] = [
   { id: 'skull', name: 'Press francés', primary: 'triceps', increment: 2.5, tips: 'Barra Z hacia la frente o detrás de la cabeza; codos fijos.' },
   // Core
   { id: 'cable_crunch', name: 'Crunch en polea', primary: 'core', increment: 5, tips: 'Flexiona la columna, no la cadera.' },
-  { id: 'hanging_raise', name: 'Elevación de piernas colgado', primary: 'core', increment: 0, tips: 'Sube la pelvis, sin balanceo.' }
+  { id: 'hanging_raise', name: 'Elevación de piernas colgado', primary: 'core', increment: 0, tips: 'Sube la pelvis, sin balanceo.' },
+
+  // ---- Variantes (por si la máquina o el banco están ocupados) ----
+  // Pecho
+  { id: 'smith_bench', name: 'Press banca en multipower', primary: 'pecho', secondary: ['triceps'], increment: 2.5, compound: true, tips: 'Banco centrado para que la barra baje al pecho medio. Anota el peso de los discos (la barra guiada pesa menos que una olímpica).' },
+  { id: 'smith_incline', name: 'Press inclinado en multipower', primary: 'pecho', secondary: ['triceps'], increment: 2.5, compound: true, tips: 'Banco a 30°; la barra baja a la parte alta del pecho.' },
+  { id: 'machine_incline', name: 'Press inclinado en máquina', primary: 'pecho', secondary: ['triceps'], increment: 5, tips: 'Asiento ajustado para empujar hacia arriba y adelante.' },
+  { id: 'db_fly', name: 'Aperturas con mancuernas', primary: 'pecho', increment: 2, tips: 'Banco plano o inclinado, codos algo flexionados; baja hasta notar el estiramiento.' },
+  { id: 'cable_fly_low', name: 'Cruces en polea de abajo arriba', primary: 'pecho', increment: 2.5, tips: 'Poleas abajo; sube las manos hasta la altura de la barbilla (pecho alto).' },
+  { id: 'pushup', name: 'Flexiones (lastradas si hace falta)', primary: 'pecho', secondary: ['triceps'], increment: 2.5, tips: 'Con disco en la espalda o pies elevados para llegar al rango. Anota el lastre en kg (0 si no llevas).' },
+  // Hombro
+  { id: 'smith_ohp', name: 'Press militar en multipower', primary: 'hombros', secondary: ['triceps'], increment: 2.5, compound: true, tips: 'Sentado en banco casi vertical; la barra baja hasta la barbilla.' },
+  { id: 'machine_shoulder', name: 'Press de hombro en máquina', primary: 'hombros', secondary: ['triceps'], increment: 5, tips: 'Agarres a la altura de las orejas al empezar.' },
+  { id: 'machine_lat_raise', name: 'Elevación lateral en máquina', primary: 'hombros', increment: 2.5, tips: 'Codos apoyados en los rodillos; sube hasta la horizontal.' },
+  { id: 'cable_rear', name: 'Cruce invertido en polea (deltoides posterior)', primary: 'hombros', increment: 2.5, tips: 'Poleas a la altura de los hombros, cables cruzados; abre los brazos hacia atrás.' },
+  { id: 'db_rear', name: 'Pájaros con mancuernas en banco inclinado', primary: 'hombros', increment: 1, tips: 'Pecho apoyado en el banco, abre los brazos sin juntar escápulas.' },
+  // Espalda
+  { id: 'assisted_pullup', name: 'Dominadas asistidas en máquina', primary: 'espalda', secondary: ['biceps'], increment: 5, tips: 'Anota el peso de ASISTENCIA (cuanto menos, más difícil).' },
+  { id: 'machine_row', name: 'Remo en máquina (agarre neutro)', primary: 'espalda', secondary: ['biceps'], increment: 5, tips: 'Pecho en el apoyo; lleva los codos atrás pegados al cuerpo.' },
+  { id: 'tbar_row', name: 'Remo en T', primary: 'espalda', secondary: ['biceps'], increment: 2.5, compound: true, tips: 'Con apoyo de pecho si lo hay; espalda neutra.' },
+  { id: 'pullover', name: 'Pullover en polea alta', primary: 'espalda', increment: 2.5, tips: 'Brazos casi rectos, lleva la barra o cuerda hasta los muslos.' },
+  // Cuádriceps
+  { id: 'smith_squat', name: 'Sentadilla en multipower', primary: 'cuadriceps', secondary: ['gluteos'], increment: 2.5, compound: true, tips: 'Pies un poco adelantados respecto a la barra; baja profundo.' },
+  { id: 'goblet_squat', name: 'Sentadilla goblet', primary: 'cuadriceps', secondary: ['gluteos'], increment: 2, tips: 'Mancuerna pegada al pecho, codos por dentro de las rodillas.' },
+  { id: 'walking_lunge', name: 'Zancadas caminando', primary: 'cuadriceps', secondary: ['gluteos'], increment: 2, unilateral: true, tips: 'Anota el peso de UNA mancuerna; reps por pierna.' },
+  { id: 'smith_split', name: 'Zancada estática en multipower', primary: 'cuadriceps', secondary: ['gluteos'], increment: 2.5, unilateral: true, tips: 'Pie de atrás apoyado o en el suelo; baja vertical.' },
+  // Isquios
+  { id: 'db_rdl', name: 'Peso muerto rumano con mancuernas', primary: 'isquios', secondary: ['gluteos'], increment: 2, compound: true, tips: 'Anota el peso de UNA mancuerna. Mancuernas pegadas a las piernas.' },
+  { id: 'smith_rdl', name: 'Peso muerto rumano en multipower', primary: 'isquios', secondary: ['gluteos'], increment: 2.5, compound: true, tips: 'Cadera atrás, barra rozando los muslos.' },
+  { id: 'trap_bar', name: 'Peso muerto con barra hexagonal', primary: 'isquios', secondary: ['gluteos', 'cuadriceps'], increment: 2.5, compound: true, tips: 'Dentro de la barra, empuja el suelo con la espalda neutra.' },
+  { id: 'back_ext', name: 'Hiperextensiones a 45°', primary: 'isquios', secondary: ['gluteos'], increment: 2.5, tips: 'Redondea un poco la espalda alta para cargar isquio y glúteo. Disco al pecho si hace falta.' },
+  { id: 'standing_curl', name: 'Curl femoral de pie a una pierna', primary: 'isquios', increment: 2.5, unilateral: true, tips: 'Reps por pierna; cadera quieta.' },
+  // Glúteo
+  { id: 'smith_hip_thrust', name: 'Hip thrust en multipower', primary: 'gluteos', secondary: ['isquios'], increment: 5, compound: true, tips: 'Banco detrás, barra en la cadera; pausa arriba.' },
+  { id: 'machine_hip_thrust', name: 'Hip thrust en máquina', primary: 'gluteos', secondary: ['isquios'], increment: 5, tips: 'Pausa de 1 s arriba apretando glúteo.' },
+  { id: 'glute_bridge', name: 'Puente de glúteo con barra', primary: 'gluteos', secondary: ['isquios'], increment: 5, tips: 'Espalda en el suelo; recorrido corto y pausa arriba.' },
+  { id: 'cable_kickback', name: 'Patada de glúteo en polea', primary: 'gluteos', increment: 2.5, unilateral: true, tips: 'Tobillera en la polea baja; lleva la pierna atrás sin arquear la lumbar.' },
+  { id: 'abductor', name: 'Abductores en máquina', primary: 'gluteos', increment: 5, tips: 'Torso inclinado adelante para cargar más glúteo.' },
+  // Brazos
+  { id: 'db_curl', name: 'Curl con mancuernas', primary: 'biceps', increment: 1, tips: 'Supina la muñeca al subir.' },
+  { id: 'cable_curl', name: 'Curl en polea', primary: 'biceps', increment: 2.5, tips: 'Codos fijos; tensión constante.' },
+  { id: 'db_overhead_ext', name: 'Extensión de tríceps con mancuerna sobre la cabeza', primary: 'triceps', increment: 1, tips: 'Sentado, mancuerna con las dos manos detrás de la cabeza.' }
 ]
 
 const byId = new Map(EXERCISES.map(e => [e.id, e]))
 
 export function getExercise(id: string): ExerciseDef {
   return byId.get(id) ?? { id, name: id, primary: 'core', increment: 2.5 }
+}
+
+/** Variantes recomendadas de cada ejercicio del plan, de la más parecida a la menos. */
+export const VARIANTS: Record<string, string[]> = {
+  bench: ['smith_bench', 'db_bench', 'machine_chest'],
+  incline_bb: ['smith_incline', 'incline_db', 'machine_incline'],
+  incline_db: ['incline_bb', 'smith_incline', 'machine_incline'],
+  db_bench: ['bench', 'machine_chest', 'smith_bench'],
+  machine_chest: ['db_bench', 'smith_bench', 'bench'],
+  dips: ['machine_chest', 'db_bench', 'pushup'],
+  cable_fly: ['pec_deck', 'db_fly', 'cable_fly_low'],
+  pec_deck: ['cable_fly', 'db_fly', 'cable_fly_low'],
+  ohp: ['smith_ohp', 'db_shoulder', 'machine_shoulder'],
+  db_shoulder: ['machine_shoulder', 'smith_ohp', 'ohp'],
+  lat_raise: ['cable_lat_raise', 'machine_lat_raise'],
+  cable_lat_raise: ['lat_raise', 'machine_lat_raise'],
+  rear_delt: ['db_rear', 'cable_rear', 'face_pull'],
+  face_pull: ['cable_rear', 'rear_delt', 'db_rear'],
+  pullup: ['assisted_pullup', 'lat_pulldown', 'neutral_pulldown'],
+  lat_pulldown: ['neutral_pulldown', 'pullup', 'assisted_pullup'],
+  neutral_pulldown: ['lat_pulldown', 'assisted_pullup', 'pullup'],
+  bb_row: ['tbar_row', 'chest_row', 'db_row'],
+  chest_row: ['machine_row', 'tbar_row', 'db_row'],
+  cable_row: ['machine_row', 'chest_row', 'db_row'],
+  db_row: ['cable_row', 'machine_row', 'chest_row'],
+  belt_squat: ['hack', 'smith_squat', 'leg_press', 'squat', 'goblet_squat'],
+  squat: ['belt_squat', 'smith_squat', 'hack'],
+  hack: ['belt_squat', 'leg_press', 'smith_squat'],
+  leg_press: ['hack', 'belt_squat', 'smith_squat'],
+  bulgarian: ['smith_split', 'walking_lunge', 'goblet_squat'],
+  leg_ext: ['goblet_squat', 'smith_split'],
+  rdl: ['db_rdl', 'smith_rdl', 'back_ext'],
+  deadlift: ['trap_bar', 'rdl', 'smith_rdl'],
+  lying_curl: ['seated_curl', 'standing_curl'],
+  seated_curl: ['lying_curl', 'standing_curl'],
+  hip_thrust: ['smith_hip_thrust', 'machine_hip_thrust', 'glute_bridge'],
+  ez_curl: ['db_curl', 'cable_curl'],
+  incline_curl: ['db_curl', 'cable_curl'],
+  hammer: ['db_curl', 'cable_curl'],
+  pushdown: ['overhead_ext', 'db_overhead_ext', 'skull'],
+  overhead_ext: ['db_overhead_ext', 'pushdown', 'skull'],
+  skull: ['overhead_ext', 'db_overhead_ext', 'pushdown']
+}
+
+/** Variantes recomendadas (sin el ejercicio actual) y otros ejercicios del mismo músculo. */
+export function swapOptions(baseId: string, currentId: string): { variants: ExerciseDef[]; others: ExerciseDef[] } {
+  const ids = [baseId, ...(VARIANTS[baseId] ?? [])].filter((id, i, a) => a.indexOf(id) === i && id !== currentId)
+  const variants = ids.map(getExercise)
+  const others = alternativesFor(baseId).filter(e => e.id !== currentId && !ids.includes(e.id))
+  return { variants, others }
 }
 
 /** Ejercicios que trabajan el mismo músculo principal (para sustituir uno por otro). */

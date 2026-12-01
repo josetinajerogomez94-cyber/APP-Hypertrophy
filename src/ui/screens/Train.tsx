@@ -3,7 +3,8 @@ import { db } from '../../persistence/db'
 import { updateSettings } from '../../persistence/bootstrap'
 import { useUI } from '../../app/store'
 import { MACROCYCLE, calendarPosition, estimateMinutes, resolveTarget, warmupRamp } from '../../domain/program'
-import { alternativesFor, EXERCISES, getExercise } from '../../domain/exercises'
+import { getExercise } from '../../domain/exercises'
+import { ExerciseByMuscle, ExerciseOptions } from '../components/ExerciseOptions'
 import { suggestNext } from '../../domain/progression'
 import { calcularE1RM } from '../../domain/e1rm'
 import type { RmTest, SessionExercise, WorkoutSession } from '../../domain/types'
@@ -266,9 +267,7 @@ function ActiveWorkout({ initial }: { initial: WorkoutSession }) {
 
       {addOpen && (
         <Sheet title="Añadir ejercicio" onClose={() => setAddOpen(false)}>
-          <ul className="list">
-            {EXERCISES.map(e => <li key={e.id}><button className="pick" onClick={() => addExercise(e.id)}><b>{e.name}</b><div className="small muted">{e.primary}</div></button></li>)}
-          </ul>
+          <ExerciseByMuscle onPick={addExercise} />
         </Sheet>
       )}
       {finishOpen && <FinishSheet s={s} history={history ?? []} onClose={() => setFinishOpen(false)} onConfirm={save} />}
@@ -426,23 +425,16 @@ function SwapSheet({ current, baseId, canRemember, onPick, onClose }: {
   current: string; baseId: string; canRemember: boolean; onPick: (id: string, remember: boolean) => void; onClose: () => void
 }) {
   const [remember, setRemember] = useState(false)
-  const options = [getExercise(baseId), ...alternativesFor(baseId)].filter(e => e.id !== current)
   return (
     <Sheet title="Cambiar ejercicio" onClose={onClose}>
-      <p className="small muted">Alternativas que trabajan el mismo músculo ({getExercise(baseId).primary}). Útil si la máquina está ocupada o tienes alguna molestia.</p>
+      <p className="small muted">¿Máquina o banco ocupado? Elige una variante. Las primeras son las más parecidas.</p>
       {canRemember && (
         <label className="row small" style={{ fontWeight: 500 }}>
           <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ width: 22, height: 22 }} />
           Usar siempre este cambio en este día del plan
         </label>
       )}
-      <ul className="list mt">
-        {options.map(o => (
-          <li key={o.id}><button className="pick" onClick={() => onPick(o.id, remember)}>
-            <b>{o.name}</b>{o.id === baseId && <span className="chip accent" style={{ marginLeft: 8 }}>original del plan</span>}
-          </button></li>
-        ))}
-      </ul>
+      <ExerciseOptions baseId={baseId} current={current} onPick={id => onPick(id, remember)} />
     </Sheet>
   )
 }

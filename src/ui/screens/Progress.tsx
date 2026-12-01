@@ -8,6 +8,7 @@ import { formatClock, sessionSeconds, sessionVolume } from '../../app/training'
 import type { WorkoutSession } from '../../domain/types'
 import { useFinishedSessions, useSettings } from '../hooks'
 import { WeightTracker } from '../components/WeightTracker'
+import { EditSession } from '../components/EditSession'
 
 function startOfWeek(offset = 0): number {
   const d = new Date(); d.setHours(0, 0, 0, 0)
@@ -126,6 +127,7 @@ function ExerciseChart({ sessions }: { sessions: WorkoutSession[] }) {
 }
 
 function History({ sessions }: { sessions: WorkoutSession[] }) {
+  const [editing, setEditing] = useState<WorkoutSession | null>(null)
   if (!sessions.length) return null
   return (
     <section className="card">
@@ -148,10 +150,14 @@ function History({ sessions }: { sessions: WorkoutSession[] }) {
               ))}
             </ul>
             {s.notes && <p className="small muted">📝 {s.notes}</p>}
-            <button className="btn small danger" onClick={() => confirm('¿Borrar este entrenamiento del historial?') && db.sessions.delete(s.id)}>Borrar entrenamiento</button>
+            <div className="row">
+              <button className="btn small" onClick={() => setEditing(s)}>✏️ Editar</button>
+              <button className="btn small danger" onClick={() => confirm('¿Borrar este entrenamiento del historial?') && db.sessions.delete(s.id)}>Borrar</button>
+            </div>
           </details>
         )
       })}
+      {editing && <EditSession key={editing.id} session={editing} onClose={() => setEditing(null)} />}
     </section>
   )
 }

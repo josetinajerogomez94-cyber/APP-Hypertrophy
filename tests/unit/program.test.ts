@@ -120,3 +120,20 @@ describe('horario', () => {
     expect(warmupFor('Pierna B')).toBe(WARMUPS.piernaB)
   })
 })
+
+import { VARIANTS, swapOptions } from '../../src/domain/exercises'
+describe('variantes', () => {
+  it('todos los ejercicios del plan tienen al menos 2 variantes que existen y trabajan el mismo músculo', () => {
+    const ids = new Set(EXERCISES.map(e => e.id))
+    for (const m of MACROCYCLE) for (const d of m.days) for (const p of d.items) {
+      const v = VARIANTS[p.ex] ?? []
+      expect(v.length, p.ex).toBeGreaterThanOrEqual(2)
+      for (const x of v) { expect(ids.has(x), x).toBe(true); expect(getExercise(x).primary, `${p.ex}→${x}`).toBe(getExercise(p.ex).primary) }
+    }
+  })
+  it('las opciones de cambio no incluyen el ejercicio actual e incluyen el original', () => {
+    const o = swapOptions('bench', 'smith_bench')
+    expect(o.variants.map(e => e.id)).toEqual(['bench', 'db_bench', 'machine_chest'])
+    expect(o.others.some(e => e.id === 'smith_bench')).toBe(false)
+  })
+})
