@@ -28,7 +28,7 @@ export const CALI_PHASES: CaliPhase[] = [
     criteria: [{ key: 'pullups', label: 'Dominadas estrictas', target: 10 }, { key: 'dips', label: 'Fondos en paralelas', target: 15 }],
     days: [
       { id: 'cali1a', name: 'Tirón (calistenia)', focus: 'Dominadas y agarre', items: [
-        P('bw_pullup', 4, [4, 10], 120, 'Deja 1-2 repeticiones en reserva en cada serie.'),
+        P('bw_pullup', 4, [4, 10], 150, 'Deja 1-2 repeticiones en reserva en cada serie.'),
         P('neg_pullup', 3, [3, 5], 90),
         P('aus_row', 3, [8, 12], 75),
         P('false_grip_hang', 3, [15, 30], 60, 'Segundos.'),
@@ -50,17 +50,17 @@ export const CALI_PHASES: CaliPhase[] = [
     criteria: [{ key: 'c2b', label: 'Dominadas al pecho', target: 5 }],
     days: [
       { id: 'cali2a', name: 'Tirón (calistenia)', focus: 'Tirón explosivo', items: [
-        P('explosive_pullup', 4, [3, 5], 120, 'Calidad máxima: para la serie si la barra ya no llega al pecho.'),
-        P('band_c2b', 3, [4, 6], 75),
+        P('explosive_pullup', 5, [3, 5], 120, 'Calidad máxima: para la serie si la barra ya no llega al pecho.'),
+        P('band_c2b', 3, [4, 6], 90),
         P('bw_pullup', 3, [5, 8], 120, 'Con lastre si haces más de 8.'),
-        P('kip_swing', 2, [8, 10], 45),
-        P('false_grip_hang', 2, [20, 30], 45, 'Segundos.')
+        P('kip_swing', 3, [8, 10], 60),
+        P('false_grip_hang', 3, [20, 30], 60, 'Segundos.')
       ] },
       { id: 'cali2b', name: 'Empuje (calistenia)', focus: 'Fondos y flexiones', items: [
-        P('bw_dips', 3, [10, 15], 120, 'Con lastre si haces más de 15.'),
-        P('explosive_dips', 3, [4, 6], 75),
-        P('bw_pushup', 3, [12, 25], 60, 'Al 60 % de tu máximo.'),
-        P('archer_pushup', 3, [4, 6], 60, 'Reps por lado.'),
+        P('bw_dips', 4, [10, 15], 120, 'Con lastre si haces más de 15.'),
+        P('explosive_dips', 3, [4, 6], 90),
+        P('bw_pushup', 3, [12, 25], 75, 'Al 60 % de tu máximo.'),
+        P('archer_pushup', 3, [4, 6], 75, 'Reps por lado.'),
         P('lsit', 3, [15, 25], 45, 'Segundos.')
       ] }
     ]
@@ -72,17 +72,17 @@ export const CALI_PHASES: CaliPhase[] = [
     criteria: [{ key: 'sbDips', label: 'Fondos en barra recta', target: 10 }, { key: 'c2b', label: 'Dominadas al pecho', target: 8 }],
     days: [
       { id: 'cali3a', name: 'Tirón (calistenia)', focus: 'Transición del muscle-up', items: [
-        P('low_bar_transition', 3, [5, 6], 60),
-        P('neg_muscleup', 3, [2, 3], 120, 'Bajada de 5 s.'),
-        P('band_muscleup', 4, [2, 3], 105),
-        P('explosive_pullup', 3, [3, 4], 90, 'Barra al ombligo.'),
-        P('hollow', 2, [30, 45], 45, 'Segundos.')
+        P('low_bar_transition', 4, [5, 6], 60),
+        P('neg_muscleup', 4, [2, 3], 120, 'Bajada de 5 s.'),
+        P('band_muscleup', 4, [2, 3], 120),
+        P('explosive_pullup', 3, [3, 4], 120, 'Barra al ombligo.'),
+        P('hollow', 3, [30, 45], 45, 'Segundos.')
       ] },
       { id: 'cali3b', name: 'Empuje (calistenia)', focus: 'Fondos en barra y flexiones', items: [
-        P('straight_bar_dip', 4, [6, 10], 75),
-        P('bw_dips', 3, [8, 12], 90, 'Con lastre.'),
-        P('bw_pushup', 3, [15, 30], 60, 'Al 60 % de tu máximo.'),
-        P('archer_pushup', 3, [5, 8], 60, 'Reps por lado.'),
+        P('straight_bar_dip', 4, [6, 10], 90),
+        P('bw_dips', 3, [8, 12], 120, 'Con lastre.'),
+        P('bw_pushup', 3, [15, 30], 75, 'Al 60 % de tu máximo.'),
+        P('archer_pushup', 3, [5, 8], 75, 'Reps por lado.'),
         P('lsit', 3, [20, 30], 45, 'Segundos.')
       ] }
     ]
@@ -94,16 +94,16 @@ export const CALI_PHASES: CaliPhase[] = [
     criteria: [{ key: 'muscleUps', label: 'Muscle-ups seguidos', target: 5 }],
     days: [
       { id: 'cali4a', name: 'Tirón (calistenia)', focus: 'Muscle-up', items: [
-        P('muscle_up', 5, [1, 3], 150, 'Para en cuanto la técnica se rompa.'),
-        P('neg_muscleup', 3, [2, 3], 90),
-        P('explosive_pullup', 3, [3, 5], 90),
-        P('false_grip_hang', 2, [30, 45], 45, 'Segundos.')
+        P('muscle_up', 6, [1, 3], 180, 'Para en cuanto la técnica se rompa.'),
+        P('neg_muscleup', 3, [2, 3], 120),
+        P('explosive_pullup', 3, [3, 5], 120),
+        P('false_grip_hang', 2, [30, 45], 60, 'Segundos.')
       ] },
       { id: 'cali4b', name: 'Empuje (calistenia)', focus: 'Fondos en barra y flexiones', items: [
-        P('straight_bar_dip', 4, [10, 15], 75),
-        P('bw_dips', 3, [8, 12], 90, 'Con lastre.'),
-        P('bw_pushup', 3, [20, 35], 60, 'Al 60 % de tu máximo.'),
-        P('archer_pushup', 3, [6, 10], 60, 'Reps por lado.'),
+        P('straight_bar_dip', 4, [10, 15], 90),
+        P('bw_dips', 3, [8, 12], 120, 'Con lastre.'),
+        P('bw_pushup', 3, [20, 35], 75, 'Al 60 % de tu máximo.'),
+        P('archer_pushup', 3, [6, 10], 75, 'Reps por lado.'),
         P('lsit', 3, [20, 30], 45, 'Segundos.')
       ] }
     ]

@@ -75,25 +75,30 @@ export const MACROCYCLE: Mesocycle[] = [
       { id: 'm1d1', name: 'Torso A', focus: 'Pecho → hombro → espalda', tests: ['bench'], items: [
         P('bench', 3, [6, 8], 2, 150),
         P('incline_db', 3, [8, 12], 2, 120),
+        P('machine_chest', 3, [10, 12], 2, 90),
         P('cable_fly', 3, [12, 15], 1, 60),
         P('lat_raise', 3, [12, 15], 1, 60),
+        P('face_pull', 3, [12, 15], 1, 45),
         P('chest_row', 3, [8, 10], 2, 120),
         P('lat_pulldown', 3, [8, 12], 2, 90)
       ] },
       { id: 'm1d2', name: 'Pierna', focus: 'Cuádriceps → isquios → glúteo', tests: ['belt_squat', 'deadlift'], items: [
-        P('belt_squat', 3, [6, 8], 2, 180),
-        P('leg_press', 3, [10, 12], 2, 120),
+        P('belt_squat', 3, [6, 8], 2, 210),
+        P('leg_press', 3, [10, 12], 2, 150),
         P('leg_ext', 3, [12, 15], 1, 60),
-        P('rdl', 3, [8, 10], 2, 150),
+        P('rdl', 3, [8, 10], 2, 180),
         P('lying_curl', 3, [10, 12], 1, 75),
-        P('hip_thrust', 3, [8, 12], 2, 90)
+        P('back_ext', 2, [10, 15], 1, 60),
+        P('hip_thrust', 3, [8, 12], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60)
       ] },
       { id: 'm1d3', name: 'Torso B', focus: 'Hombro → pecho → espalda', tests: ['ohp'], items: [
-        P('ohp', 3, [6, 8], 2, 150),
+        P('ohp', 3, [6, 8], 2, 180),
         P('cable_lat_raise', 3, [12, 15], 1, 45),
-        P('rear_delt', 2, [12, 15], 1, 45),
+        P('rear_delt', 3, [12, 15], 1, 45),
         P('machine_chest', 3, [8, 12], 2, 90),
         P('pec_deck', 3, [12, 15], 1, 60),
+        P('cable_fly_low', 2, [12, 15], 1, 60),
         P('pullup', 3, [6, 10], 2, 150),
         P('cable_row', 3, [10, 12], 2, 90)
       ] }
@@ -114,6 +119,7 @@ export const MACROCYCLE: Mesocycle[] = [
       { id: 'm2d1', name: 'Torso A', focus: 'Pecho → hombro → espalda', items: [
         P('bench', 4, [6, 8], 2, 150),
         P('incline_db', 3, [8, 12], 2, 120),
+        P('dips', 3, [8, 12], 2, 90),
         P('cable_fly', 3, [12, 15], 1, 60),
         P('lat_raise', 4, [12, 20], 1, 45),
         P('bb_row', 3, [8, 10], 2, 120),
@@ -121,14 +127,16 @@ export const MACROCYCLE: Mesocycle[] = [
         P('pushdown', 2, [10, 15], 1, 60, { note: 'Brazos: opcional si vas justo de tiempo.' })
       ] },
       { id: 'm2d2', name: 'Pierna A', focus: 'Cuádriceps → isquios → glúteo', items: [
-        P('belt_squat', 4, [6, 8], 2, 180),
-        P('leg_press', 3, [10, 12], 2, 120),
+        P('belt_squat', 4, [6, 8], 2, 210),
+        P('leg_press', 3, [10, 12], 2, 150),
         P('leg_ext', 3, [12, 15], 1, 60),
         P('seated_curl', 3, [10, 12], 1, 75),
-        P('hip_thrust', 3, [8, 12], 2, 90)
+        P('back_ext', 3, [10, 15], 1, 60),
+        P('hip_thrust', 3, [8, 12], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60)
       ] },
       { id: 'm2d3', name: 'Torso B', focus: 'Hombro → pecho → espalda', items: [
-        P('ohp', 4, [6, 8], 2, 150),
+        P('ohp', 4, [6, 8], 2, 180),
         P('cable_lat_raise', 3, [12, 15], 1, 45),
         P('face_pull', 3, [12, 15], 1, 45),
         P('dips', 3, [8, 12], 2, 120),
@@ -138,11 +146,13 @@ export const MACROCYCLE: Mesocycle[] = [
         P('ez_curl', 2, [8, 12], 1, 60, { note: 'Brazos: opcional si vas justo de tiempo.' })
       ] },
       { id: 'm2d4', name: 'Pierna B', focus: 'Isquios → glúteo → cuádriceps', items: [
-        P('rdl', 4, [6, 8], 2, 150),
+        P('rdl', 4, [6, 8], 2, 180),
         P('lying_curl', 3, [10, 12], 1, 75),
-        P('hip_thrust', 3, [10, 12], 2, 90),
-        P('hack', 3, [8, 12], 2, 120),
-        P('bulgarian', 3, [8, 12], 2, 75)
+        P('hip_thrust', 3, [10, 12], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60),
+        P('hack', 3, [8, 12], 2, 150),
+        P('bulgarian', 3, [8, 12], 2, 75),
+        P('leg_ext', 3, [12, 15], 1, 60)
       ] }
     ]
   },
@@ -161,20 +171,23 @@ export const MACROCYCLE: Mesocycle[] = [
       { id: 'm3d1', name: 'Torso A', focus: 'Pecho (fuerza en banca) → hombro → espalda', tests: ['bench'], items: [
         P('bench', 4, 5, 2, 180, { pct: 75 }),
         P('incline_bb', 3, [6, 10], 2, 120),
+        P('dips', 3, [8, 12], 2, 90),
         P('cable_fly', 3, [12, 15], 1, 60),
         P('lat_raise', 4, [12, 15], 1, 45),
         P('bb_row', 3, [6, 8], 2, 150),
         P('lat_pulldown', 3, [8, 12], 2, 90)
       ] },
       { id: 'm3d2', name: 'Pierna A', focus: 'Cuádriceps (fuerza en belt squat) → isquios → glúteo', tests: ['belt_squat'], items: [
-        P('belt_squat', 4, 5, 2, 180, { pct: 75 }),
-        P('leg_press', 3, [8, 12], 2, 120),
+        P('belt_squat', 4, 5, 2, 210, { pct: 75 }),
+        P('leg_press', 3, [8, 12], 2, 150),
         P('leg_ext', 3, [12, 15], 1, 60),
         P('seated_curl', 3, [10, 12], 1, 75),
-        P('hip_thrust', 3, [8, 10], 2, 90)
+        P('back_ext', 3, [10, 15], 1, 60),
+        P('hip_thrust', 3, [8, 10], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60)
       ] },
       { id: 'm3d3', name: 'Torso B', focus: 'Hombro (fuerza en militar) → pecho → espalda', tests: ['ohp'], items: [
-        P('ohp', 4, 6, 2, 150, { pct: 72.5 }),
+        P('ohp', 4, 6, 2, 180, { pct: 72.5 }),
         P('cable_lat_raise', 3, [12, 15], 1, 45),
         P('rear_delt', 3, [15, 20], 1, 45),
         P('db_bench', 3, [8, 12], 2, 120),
@@ -183,11 +196,13 @@ export const MACROCYCLE: Mesocycle[] = [
         P('chest_row', 3, [8, 12], 2, 90)
       ] },
       { id: 'm3d4', name: 'Pierna B', focus: 'Isquios (fuerza en peso muerto) → glúteo → cuádriceps', tests: ['deadlift'], items: [
-        P('deadlift', 3, 4, 2, 210, { pct: 77.5 }),
+        P('deadlift', 3, 4, 2, 240, { pct: 77.5 }),
         P('lying_curl', 3, [8, 12], 1, 75),
-        P('hip_thrust', 3, [6, 10], 2, 120),
-        P('hack', 3, [8, 10], 2, 120),
-        P('bulgarian', 3, [8, 10], 2, 75)
+        P('hip_thrust', 3, [6, 10], 2, 150),
+        P('abductor', 3, [12, 15], 1, 60),
+        P('hack', 3, [8, 10], 2, 150),
+        P('bulgarian', 3, [8, 10], 2, 75),
+        P('leg_ext', 3, [12, 15], 1, 60)
       ] }
     ]
   },
@@ -206,17 +221,20 @@ export const MACROCYCLE: Mesocycle[] = [
         P('incline_bb', 4, [6, 10], 2, 150),
         P('machine_chest', 3, [8, 12], 2, 90),
         P('pec_deck', 3, [12, 15], 1, 60),
+        P('cable_fly_low', 3, [12, 15], 1, 60),
         P('lat_raise', 4, [12, 20], 1, 45),
         P('bb_row', 3, [8, 10], 2, 120),
         P('lat_pulldown', 3, [10, 12], 2, 90),
         P('overhead_ext', 2, [10, 15], 1, 60, { note: 'Brazos: opcional si vas justo de tiempo.' })
       ] },
       { id: 'm4d2', name: 'Pierna A', focus: 'Cuádriceps → isquios → glúteo', items: [
-        P('hack', 4, [8, 10], 2, 150),
-        P('leg_press', 3, [10, 12], 2, 120),
+        P('hack', 4, [8, 10], 2, 180),
+        P('leg_press', 3, [10, 12], 2, 150),
         P('leg_ext', 3, [12, 15], 1, 60),
         P('seated_curl', 3, [10, 12], 1, 75),
-        P('hip_thrust', 3, [8, 12], 2, 90)
+        P('back_ext', 3, [10, 15], 1, 60),
+        P('hip_thrust', 3, [8, 12], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60)
       ] },
       { id: 'm4d3', name: 'Torso B', focus: 'Hombro → pecho → espalda', items: [
         P('db_shoulder', 4, [8, 10], 2, 120),
@@ -228,11 +246,13 @@ export const MACROCYCLE: Mesocycle[] = [
         P('pullup', 3, [6, 10], 2, 150)
       ] },
       { id: 'm4d4', name: 'Pierna B', focus: 'Isquios → glúteo → cuádriceps', items: [
-        P('rdl', 4, [8, 10], 2, 150),
+        P('rdl', 4, [8, 10], 2, 180),
         P('lying_curl', 3, [10, 12], 1, 75),
-        P('hip_thrust', 3, [10, 12], 2, 90),
-        P('belt_squat', 3, [8, 10], 2, 150),
-        P('bulgarian', 3, [8, 12], 2, 75)
+        P('hip_thrust', 3, [10, 12], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60),
+        P('belt_squat', 3, [8, 10], 2, 180),
+        P('bulgarian', 3, [8, 12], 2, 75),
+        P('leg_ext', 3, [12, 15], 1, 60)
       ] }
     ]
   },
@@ -250,20 +270,23 @@ export const MACROCYCLE: Mesocycle[] = [
       { id: 'm5d1', name: 'Torso A', focus: 'Pecho (fuerza en banca) → hombro → espalda', tests: ['bench'], items: [
         P('bench', 4, 4, 2, 210, { pct: 80 }),
         P('incline_db', 3, [8, 10], 2, 120),
+        P('dips', 3, [8, 12], 2, 90),
         P('cable_fly', 3, [12, 15], 1, 60),
         P('lat_raise', 4, [12, 15], 1, 45),
         P('bb_row', 3, [6, 8], 2, 150),
         P('lat_pulldown', 3, [8, 12], 2, 90)
       ] },
       { id: 'm5d2', name: 'Pierna A', focus: 'Cuádriceps (fuerza en belt squat) → isquios → glúteo', tests: ['belt_squat'], items: [
-        P('belt_squat', 4, 4, 2, 210, { pct: 80 }),
-        P('leg_press', 3, [8, 10], 2, 120),
+        P('belt_squat', 4, 4, 2, 240, { pct: 80 }),
+        P('leg_press', 3, [8, 10], 2, 150),
         P('leg_ext', 3, [12, 15], 1, 60),
         P('seated_curl', 3, [8, 12], 1, 75),
-        P('hip_thrust', 3, [6, 10], 2, 90)
+        P('back_ext', 3, [10, 15], 1, 60),
+        P('hip_thrust', 3, [6, 10], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60)
       ] },
       { id: 'm5d3', name: 'Torso B', focus: 'Hombro (fuerza en militar) → pecho → espalda', tests: ['ohp'], items: [
-        P('ohp', 4, 5, 2, 180, { pct: 77.5 }),
+        P('ohp', 4, 5, 2, 210, { pct: 77.5 }),
         P('cable_lat_raise', 3, [12, 15], 1, 45),
         P('rear_delt', 3, [15, 20], 1, 45),
         P('db_bench', 3, [8, 10], 2, 120),
@@ -272,11 +295,13 @@ export const MACROCYCLE: Mesocycle[] = [
         P('chest_row', 3, [8, 10], 2, 90)
       ] },
       { id: 'm5d4', name: 'Pierna B', focus: 'Isquios (fuerza en peso muerto) → glúteo → cuádriceps', tests: ['deadlift'], items: [
-        P('deadlift', 3, 3, 2, 240, { pct: 82.5 }),
+        P('deadlift', 3, 3, 2, 270, { pct: 82.5 }),
         P('lying_curl', 3, [8, 10], 1, 75),
-        P('hip_thrust', 3, [6, 8], 2, 120),
-        P('hack', 3, [8, 10], 2, 120),
-        P('bulgarian', 3, [8, 10], 2, 75)
+        P('hip_thrust', 3, [6, 8], 2, 150),
+        P('abductor', 3, [12, 15], 1, 60),
+        P('hack', 3, [8, 10], 2, 150),
+        P('bulgarian', 3, [8, 10], 2, 75),
+        P('leg_ext', 3, [12, 15], 1, 60)
       ] }
     ]
   },
@@ -294,6 +319,7 @@ export const MACROCYCLE: Mesocycle[] = [
       { id: 'm6d1', name: 'Torso A', focus: 'Pecho → hombro → espalda', items: [
         P('bench', 4, [6, 8], 2, 150),
         P('incline_db', 3, [8, 10], 2, 120),
+        P('machine_chest', 3, [10, 12], 2, 90),
         P('cable_fly', 3, [12, 15], 1, 60, { note: 'Última serie: myo-reps opcional.' }),
         P('lat_raise', 4, [12, 20], 1, 45),
         P('db_row', 3, [8, 12], 2, 75),
@@ -301,14 +327,16 @@ export const MACROCYCLE: Mesocycle[] = [
         P('skull', 2, [8, 12], 1, 60, { note: 'Brazos: opcional si vas justo de tiempo.' })
       ] },
       { id: 'm6d2', name: 'Pierna A', focus: 'Cuádriceps → isquios → glúteo', items: [
-        P('belt_squat', 4, [6, 8], 2, 180),
-        P('leg_press', 3, [10, 15], 2, 120),
+        P('belt_squat', 4, [6, 8], 2, 210),
+        P('leg_press', 3, [10, 15], 2, 150),
         P('leg_ext', 3, [12, 15], 1, 60),
         P('seated_curl', 3, [10, 12], 1, 75),
-        P('hip_thrust', 3, [10, 12], 2, 90)
+        P('back_ext', 3, [10, 15], 1, 60),
+        P('hip_thrust', 3, [10, 12], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60)
       ] },
       { id: 'm6d3', name: 'Torso B', focus: 'Hombro → pecho → espalda', items: [
-        P('ohp', 3, [6, 8], 2, 150),
+        P('ohp', 3, [6, 8], 2, 180),
         P('cable_lat_raise', 4, [12, 15], 1, 45, { note: 'Última serie: myo-reps opcional.' }),
         P('rear_delt', 3, [15, 20], 1, 45),
         P('machine_chest', 3, [8, 12], 2, 90),
@@ -318,22 +346,24 @@ export const MACROCYCLE: Mesocycle[] = [
         P('incline_curl', 2, [10, 12], 1, 60, { note: 'Brazos: opcional si vas justo de tiempo.' })
       ] },
       { id: 'm6d4', name: 'Pierna B', focus: 'Isquios → glúteo → cuádriceps', items: [
-        P('rdl', 4, [8, 10], 2, 150),
+        P('rdl', 4, [8, 10], 2, 180),
         P('lying_curl', 3, [10, 12], 1, 75),
-        P('hip_thrust', 3, [10, 12], 2, 90),
-        P('hack', 3, [10, 12], 2, 120),
-        P('bulgarian', 3, [10, 12], 2, 75)
+        P('hip_thrust', 3, [10, 12], 2, 120),
+        P('abductor', 3, [12, 15], 1, 60),
+        P('hack', 3, [10, 12], 2, 150),
+        P('bulgarian', 3, [10, 12], 2, 75),
+        P('leg_ext', 3, [12, 15], 1, 60)
       ] }
     ]
   }
 ]
 
-export const PLAN_VERSION = 2
+export const PLAN_VERSION = 3
 
 export const isMainSession = (mesoId: string) => MACROCYCLE.some(m => m.id === mesoId)
 
 export const TOTAL_WEEKS = MACROCYCLE.reduce((n, m) => n + m.weeks.length, 0)
-export const MAX_SESSION_MIN = 75
+export const MAX_SESSION_MIN = 76
 
 // ---------- Prescripción resuelta para una semana concreta ----------
 

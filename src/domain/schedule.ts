@@ -4,7 +4,7 @@ import { MACROCYCLE, calendarPosition, estimateMinutes, resolveTarget } from './
  * HORARIO SEMANAL
  *  - Días de entreno: M1 → lunes (tarde), miércoles y viernes (mañana).
  *                     M2 en adelante → lunes (tarde), martes, jueves y viernes (mañana).
- *  - Mañanas de entreno: despertar 6:00 · gimnasio 6:30 · salir 7:40 · en casa 7:50 · salir al trabajo 8:20.
+ *  - Mañanas de entreno: despertar 6:00 · gimnasio 6:30 · salir 7:45 · en casa 7:55 · salir al trabajo 8:20.
  *  - Lunes: entra a trabajar a las 8:00 y entrena a las 17:00.
  *  - Dormir 8 h: la hora de acostarse sale de la hora de despertar del día siguiente.
  */
@@ -77,13 +77,13 @@ export function dayTimes(date: Date, startISO: string): DayTimes {
     t.work = wd === 1 ? T(8) : T(8, 55)
   }
   if (p && !p.afternoon) {
-    t.gym = { start: T(6, 30), end: T(7, 40), afternoon: false }
-    t.home = T(7, 50)
+    t.gym = { start: T(6, 30), end: T(7, 45), afternoon: false }
+    t.home = T(7, 55)
   } else if (p) {
     t.gym = { start: T(17), end: T(17) + Math.max(60, p.minutes), afternoon: true }
   }
   return t
 }
 
-/** Minutos de sesión que caben en la franja de mañana (6:30 → 7:40). */
-export const MORNING_WINDOW = 70
+/** Minutos de sesión que caben en la franja de mañana (6:30 → 7:45). */
+export const MORNING_WINDOW = 75

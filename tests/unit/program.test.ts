@@ -11,7 +11,13 @@ describe('macrociclo', () => {
     expect(MACROCYCLE[0].days).toHaveLength(3)
     expect(MACROCYCLE.slice(1).every(m => m.days.length === 4)).toBe(true)
   })
-  it('ninguna sesión supera los 75 minutos en ninguna semana', () => {
+  it('cada sesión dura ~1 h 15 (67-76 min) en semanas normales', () => {
+    for (const m of MACROCYCLE) m.weeks.forEach((w, i) => { if (w.deload) return; m.days.forEach(d => {
+      const min = estimateMinutes(d.items.map(p => resolveTarget(m, i, p)))
+      expect(min, `${m.short} S${i + 1} ${d.name}`).toBeGreaterThanOrEqual(67)
+    }) })
+  })
+  it('ninguna sesión supera los 76 minutos en ninguna semana', () => {
     for (const m of MACROCYCLE) m.weeks.forEach((_, w) => m.days.forEach(d => {
       const min = estimateMinutes(d.items.map(p => resolveTarget(m, w, p)))
       expect(min, `${m.short} S${w + 1} ${d.name}`).toBeLessThanOrEqual(MAX_SESSION_MIN)
@@ -101,16 +107,16 @@ describe('horario', () => {
     const names = [21, 22, 23, 24, 25, 26, 27].map(d => plannedFor(new Date(2026, 11, d), start)?.name ?? '-')
     expect(names).toEqual(['Torso A', 'Pierna A', '-', 'Torso B', 'Pierna B', '-', '-'])
   })
-  it('mañana de entreno: 6:00 → gym 6:30-7:40 → casa 7:50 → salir 8:20 → cama 22:00', () => {
+  it('mañana de entreno: 6:00 → gym 6:30-7:45 → casa 7:55 → salir 8:20 → cama 22:00', () => {
     const t = dayTimes(new Date(2026, 11, 22), start) // martes M2, miércoles descanso
-    expect([t.wake, t.gym!.start, t.gym!.end, t.home, t.leave].map(m => `${Math.floor(m! / 60)}:${String(m! % 60).padStart(2, '0')}`)).toEqual(['6:00', '6:30', '7:40', '7:50', '8:20'])
+    expect([t.wake, t.gym!.start, t.gym!.end, t.home, t.leave].map(m => `${Math.floor(m! / 60)}:${String(m! % 60).padStart(2, '0')}`)).toEqual(['6:00', '6:30', '7:45', '7:55', '8:20'])
     const mon = dayTimes(new Date(2026, 11, 21), start) // lunes → martes se entrena por la mañana
     expect(mon.bed).toBe(22 * 60)
   })
-  it('las sesiones de mañana caben en la franja (quitando brazos opcionales)', () => {
+  it('las sesiones de mañana caben en la franja', () => {
     for (let d = 0; d < 7 * 26; d++) {
       const date = new Date(2026, 10, 23 + d), p = plannedFor(date, start)
-      if (p && !p.afternoon) expect(p.minutes, `${date.toDateString()} ${p.name}`).toBeLessThanOrEqual(MORNING_WINDOW + 5)
+      if (p && !p.afternoon) expect(p.minutes, `${date.toDateString()} ${p.name}`).toBeLessThanOrEqual(MORNING_WINDOW + 1)
     }
   })
   it('cada día tiene su calentamiento', () => {
@@ -141,7 +147,7 @@ describe('variantes', () => {
 import { CALI_PHASES, phaseDone, pushupReps } from '../../src/domain/calisthenics'
 import { findMeso } from '../../src/domain/plans'
 describe('calistenia', () => {
-  it('4 fases de 2 días, ejercicios existentes y sesiones de menos de 45 min', () => {
+  it('4 fases de 2 días y ejercicios existentes', () => {
     const ids = new Set(EXERCISES.map(e => e.id))
     expect(CALI_PHASES).toHaveLength(4)
     for (const p of CALI_PHASES) {
@@ -149,7 +155,6 @@ describe('calistenia', () => {
       expect(findMeso(p.id)).toBe(p)
       for (const d of p.days) {
         for (const it of d.items) expect(ids.has(it.ex), it.ex).toBe(true)
-        expect(estimateMinutes(d.items.map(x => resolveTarget(p, 0, x))), `${p.short} ${d.name}`).toBeLessThanOrEqual(45)
       }
     }
   })

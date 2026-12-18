@@ -194,7 +194,10 @@ export const VARIANTS: Record<string, string[]> = {
   hammer: ['db_curl', 'cable_curl'],
   pushdown: ['overhead_ext', 'db_overhead_ext', 'skull'],
   overhead_ext: ['db_overhead_ext', 'pushdown', 'skull'],
-  skull: ['overhead_ext', 'db_overhead_ext', 'pushdown']
+  skull: ['overhead_ext', 'db_overhead_ext', 'pushdown'],
+  back_ext: ['db_rdl', 'smith_rdl', 'lying_curl'],
+  abductor: ['cable_kickback', 'glute_bridge'],
+  cable_fly_low: ['cable_fly', 'pec_deck', 'db_fly']
 }
 
 /** Variantes recomendadas (sin el ejercicio actual) y otros ejercicios del mismo músculo. */
