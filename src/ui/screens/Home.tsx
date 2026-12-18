@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useUI } from '../../app/store'
 import { db } from '../../persistence/db'
 import { saveProfile, updateSettings } from '../../persistence/bootstrap'
-import { MACROCYCLE, TOTAL_WEEKS, calendarPosition, formatDate, mesoSchedule, parseISODate, toISODate } from '../../domain/program'
+import { MACROCYCLE, TOTAL_WEEKS, calendarPosition, formatDate, mesoSchedule, parseISODate, toISODate, isMainSession } from '../../domain/program'
 import { dayPlan } from '../../domain/nutritionPlan'
 import { dayTimes, plannedFor, toHHMM } from '../../domain/schedule'
 import { formatClock, nextDayIndex, sessionSeconds, sessionVolume } from '../../app/training'
@@ -99,7 +99,7 @@ export default function Home() {
       <section className="card">
         <h2>Esta semana</h2>
         <div className="grid3">
-          <div className="stat"><b>{thisWeek.length}/{meso.days.length}</b><span>Sesiones</span></div>
+          <div className="stat"><b>{thisWeek.filter(s => isMainSession(s.mesoId)).length}/{meso.days.length}</b><span>Sesiones</span></div>
           <div className="stat"><b>{thisWeek.reduce((n, s) => n + sessionVolume(s).sets, 0)}</b><span>Series</span></div>
           <div className="stat"><b>{Math.round(thisWeek.reduce((n, s) => n + sessionSeconds(s), 0) / 60)}′</b><span>Entrenado</span></div>
         </div>

@@ -1,6 +1,7 @@
 import { v4 as uuid } from 'uuid'
 import { db } from '../persistence/db'
 import { MACROCYCLE, resolveTarget, roundLoad } from '../domain/program'
+import { CALI_PHASES, pushupReps } from '../domain/calisthenics'
 import { getExercise } from '../domain/exercises'
 import { suggestNext } from '../domain/progression'
 import type { RmTest, SessionExercise, WorkoutSession } from '../domain/types'
@@ -88,4 +89,32 @@ export function sessionVolume(s: WorkoutSession): { sets: number; kg: number } {
   let sets = 0, kg = 0
   for (const e of s.exercises) for (const x of e.entries) if (x.done) { sets++; kg += (x.kg ?? 0) * (x.reps ?? 0) }
   return { sets, kg }
+}
+
+/** Último test de calistenia. */
+export const lastCaliTest = () => db.caliTests.orderBy('date').last()
+
+/** Sesión de calistenia (complemento): fase 0-3, día 0 (tirón) o 1 (empuje). */
+export async function buildCaliSession(phaseIdx: number, dayIdx: number): Promise<WorkoutSession> {
+  const phase = CALI_PHASES[phaseIdx]
+  const day = phase.days[dayIdx]
+  const history = await finishedSessions()
+  const test = await lastCaliTest()
+  const exercises: SessionExercise[] = day.items.map((p, i) => {
+    const t = resolveTarget(phase, 0, p)
+    const pr = p.ex === 'bw_pushup' ? pushupReps(test?.pushups) : null
+    const reps: [number, number] = pr ? [pr, pr] : t.reps
+    const def = getExercise(p.ex)
+    const sug = suggestNext(lastPerformance(history, p.ex), { ...t, reps }, p.ex).kg
+    return {
+      key: `${day.id}:${i}`, exerciseId: p.ex, sets: t.sets, reps, rir: t.rir, rest: t.rest, note: t.note,
+      suggestedKg: sug ?? (def.bodyweight ? 0 : null),
+      entries: Array.from({ length: t.sets }, () => ({ kg: null, reps: null, rir: null, done: false }))
+    }
+  })
+  return {
+    id: uuid(), status: 'active', startedAt: Date.now(), pausedMs: 0, pausedAt: null,
+    mesoId: phase.id, weekIndex: 0, dayId: day.id, title: `Calistenia · ${phase.short} · ${day.name.replace(' (calistenia)', '')}`,
+    deload: false, exercises, restEndsAt: null
+  }
 }

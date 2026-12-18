@@ -330,6 +330,8 @@ export const MACROCYCLE: Mesocycle[] = [
 
 export const PLAN_VERSION = 2
 
+export const isMainSession = (mesoId: string) => MACROCYCLE.some(m => m.id === mesoId)
+
 export const TOTAL_WEEKS = MACROCYCLE.reduce((n, m) => n + m.weeks.length, 0)
 export const MAX_SESSION_MIN = 75
 

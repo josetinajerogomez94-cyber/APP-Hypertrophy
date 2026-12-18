@@ -15,12 +15,19 @@ export function suggestNext(
   target: { reps: [number, number]; rir: number; deload?: boolean },
   exerciseId: string
 ): Suggestion {
-  const inc = getExercise(exerciseId).increment || 2.5
+  const def = getExercise(exerciseId)
+  const inc = def.increment || 2.5
   const [min, max] = target.reps
   const done = (last?.entries ?? []).filter(e => e.done && e.kg != null && e.reps != null)
   if (!done.length) return { kg: null, text: `Sin historial: elige un peso con el que hagas ${max} reps dejando ${target.rir} en reserva.` }
 
   const top = Math.max(...done.map(e => e.kg!))
+  if (def.bodyweight && !target.deload) {
+    const unit = def.timed ? 's' : ' reps'
+    const reps = done.map(e => e.reps).join(', ')
+    if (done.every(e => e.reps! >= max) && def.increment > 0) return { kg: top + def.increment, text: `¡Rango completado (${reps}${unit})! Añade ${def.increment} kg de lastre.` }
+    return { kg: top, text: `La última vez: ${reps}${unit}${top ? ` con ${top} kg de lastre` : ''}. Intenta sumar ${def.timed ? 'unos segundos' : '1 repetición'}.` }
+  }
   const atTop = done.filter(e => e.kg === top)
   if (target.deload) {
     const kg = roundLoad(top * 0.9, inc || 2.5)

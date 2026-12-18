@@ -9,13 +9,15 @@ import { exerciseIdFor } from '../../app/training'
 import { useProfile, useRMs, useSettings } from '../hooks'
 import { RmTestForm, RM_PROTOCOL } from '../components/RmTestForm'
 import { formatRest } from './Train'
+import { Calisthenics } from './Calisthenics'
+import { useUI } from '../../app/store'
 import type { AppSettings, Profile, RmTest } from '../../domain/types'
 
 export default function Plan() {
   const profile = useProfile()
   const settings = useSettings()
   const rms = useRMs()
-  const [section, setSection] = useState<'macro' | 'rm'>('macro')
+  const { planSection: section, setPlanSection: setSection } = useUI()
   if (!profile || !settings || !rms) return <p className="muted">Cargando…</p>
 
   return (
@@ -23,9 +25,10 @@ export default function Plan() {
       <h1>Plan</h1>
       <div className="seg" role="group" aria-label="Sección" style={{ marginBottom: '.875rem' }}>
         <button aria-pressed={section === 'macro'} onClick={() => setSection('macro')}>Macrociclo</button>
-        <button aria-pressed={section === 'rm'} onClick={() => setSection('rm')}>Test de RM y %</button>
+        <button aria-pressed={section === 'rm'} onClick={() => setSection('rm')}>Test RM y %</button>
+        <button aria-pressed={section === 'cali'} onClick={() => setSection('cali')}>Calistenia</button>
       </div>
-      {section === 'macro' ? <Macro profile={profile} settings={settings} /> : <RmSection rms={rms} />}
+      {section === 'macro' ? <Macro profile={profile} settings={settings} /> : section === 'rm' ? <RmSection rms={rms} /> : <Calisthenics settings={settings} />}
     </>
   )
 }

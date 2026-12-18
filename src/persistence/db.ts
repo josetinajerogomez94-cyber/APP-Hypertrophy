@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie'
-import type { AppSettings, MetaRow, Profile, WorkoutSession, RmTest, Measurement, MenuDay } from '../domain/types'
+import type { AppSettings, MetaRow, Profile, WorkoutSession, RmTest, Measurement, MenuDay, CaliTest } from '../domain/types'
 
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 
 export class HypertrophyDB extends Dexie {
   meta!: Table<MetaRow, string>
@@ -11,6 +11,7 @@ export class HypertrophyDB extends Dexie {
   rmTests!: Table<RmTest, string>
   measurements!: Table<Measurement, string>
   menu!: Table<MenuDay, number>
+  caliTests!: Table<CaliTest, string>
 
   constructor(name = 'hypertrophy-tracker') {
     super(name)
@@ -37,6 +38,10 @@ export class HypertrophyDB extends Dexie {
       // Las "sesiones" de la v1 no tenían el formato actual (y nunca se guardaron desde la app).
       await tx.table('sessions').clear()
       await tx.table('meta').put({ id: 'meta', schemaVersion: 2, createdAt: new Date().toISOString() })
+    })
+    // Versión 3: tests de calistenia (no toca nada de lo anterior).
+    this.version(3).stores({ caliTests: 'id, date' }).upgrade(async tx => {
+      await tx.table('meta').put({ id: 'meta', schemaVersion: 3, createdAt: new Date().toISOString() })
     })
   }
 }

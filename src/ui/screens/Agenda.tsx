@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MACROCYCLE, addDays, calendarPosition, formatDate, mesoSchedule, toISODate } from '../../domain/program'
+import { MACROCYCLE, isMainSession, addDays, calendarPosition, formatDate, mesoSchedule, toISODate } from '../../domain/program'
 import { DAY_NAMES, DAY_SHORT, MORNING_WINDOW, dayTimes, plannedFor, toHHMM, type DayTimes } from '../../domain/schedule'
 import { warmupFor } from '../../domain/warmups'
 import { useUI } from '../../app/store'
@@ -28,7 +28,7 @@ export default function Agenda() {
 }
 
 function doneOn(sessions: WorkoutSession[], d: Date) {
-  return sessions.filter(s => sameDay(new Date(s.startedAt), d))
+  return sessions.filter(s => isMainSession(s.mesoId) && sameDay(new Date(s.startedAt), d))
 }
 
 // ---------------------------------------------------------------- Semana

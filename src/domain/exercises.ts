@@ -26,6 +26,10 @@ export interface ExerciseDef {
   compound?: boolean
   /** con barra olímpica: el calentamiento empieza con la barra vacía */
   bar?: boolean
+  /** se registra en segundos (isométricos) en lugar de repeticiones */
+  timed?: boolean
+  /** calistenia: los kg son LASTRE (0 = solo tu peso) */
+  bodyweight?: boolean
   /** se hace a una pierna/brazo: cada serie cuenta doble en el tiempo estimado */
   unilateral?: boolean
   tips?: string
@@ -120,7 +124,29 @@ export const EXERCISES: ExerciseDef[] = [
   // Brazos
   { id: 'db_curl', name: 'Curl con mancuernas', primary: 'biceps', increment: 1, tips: 'Supina la muñeca al subir.' },
   { id: 'cable_curl', name: 'Curl en polea', primary: 'biceps', increment: 2.5, tips: 'Codos fijos; tensión constante.' },
-  { id: 'db_overhead_ext', name: 'Extensión de tríceps con mancuerna sobre la cabeza', primary: 'triceps', increment: 1, tips: 'Sentado, mancuerna con las dos manos detrás de la cabeza.' }
+  { id: 'db_overhead_ext', name: 'Extensión de tríceps con mancuerna sobre la cabeza', primary: 'triceps', increment: 1, tips: 'Sentado, mancuerna con las dos manos detrás de la cabeza.' },
+
+  // ---- Calistenia (kg = lastre; 0 si solo tu peso) ----
+  { id: 'bw_pullup', bodyweight: true, name: 'Dominadas estrictas', primary: 'espalda', secondary: ['biceps'], increment: 2.5, compound: true, tips: 'Desde brazos totalmente estirados hasta barbilla por encima de la barra, sin balanceo. Kg = lastre.' },
+  { id: 'neg_pullup', bodyweight: true, name: 'Dominadas negativas (5 s)', primary: 'espalda', secondary: ['biceps'], increment: 2.5, tips: 'Sube con un salto o un banco y baja en 5 segundos controlados.' },
+  { id: 'false_grip_hang', bodyweight: true, timed: true, name: 'Colgarse con agarre falso', primary: 'espalda', secondary: ['biceps'], increment: 0, tips: 'La muñeca por encima de la barra (agarre falso), brazos estirados y hombros activos. Clave para el muscle-up.' },
+  { id: 'aus_row', bodyweight: true, name: 'Remo invertido (australiano)', primary: 'espalda', secondary: ['biceps'], increment: 2.5, tips: 'Barra a la altura de la cadera, cuerpo recto; lleva el pecho a la barra.' },
+  { id: 'explosive_pullup', bodyweight: true, name: 'Dominadas explosivas al pecho', primary: 'espalda', secondary: ['biceps'], increment: 0, compound: true, tips: 'Tira lo más rápido posible para que la barra llegue al pecho (y luego al ombligo). Calidad antes que cantidad.' },
+  { id: 'band_c2b', bodyweight: true, name: 'Dominadas al pecho con goma', primary: 'espalda', secondary: ['biceps'], increment: 0, tips: 'La goma en la barra bajo las rodillas o los pies. Barra al pecho en cada repetición.' },
+  { id: 'kip_swing', bodyweight: true, name: 'Balanceo controlado en barra (kip swing)', primary: 'core', increment: 0, tips: 'Pasa de arco (pecho delante) a hueco (piernas delante) desde los hombros, sin doblar los brazos.' },
+  { id: 'low_bar_transition', bodyweight: true, name: 'Transición en barra baja', primary: 'espalda', secondary: ['triceps'], increment: 0, tips: 'Barra a la altura del pecho, pies en el suelo: practica pasar de tirar a empujar con agarre falso.' },
+  { id: 'neg_muscleup', bodyweight: true, name: 'Muscle-up negativo', primary: 'espalda', secondary: ['triceps'], increment: 0, compound: true, tips: 'Empieza arriba (encima de la barra) y baja lento pasando por la transición hasta colgar.' },
+  { id: 'band_muscleup', bodyweight: true, name: 'Muscle-up con goma', primary: 'espalda', secondary: ['triceps'], increment: 0, compound: true, tips: 'Goma fuerte en la barra. Tirón explosivo hacia el ombligo y codos rápidos por encima.' },
+  { id: 'muscle_up', bodyweight: true, name: 'Muscle-up', primary: 'espalda', secondary: ['triceps', 'pecho'], increment: 0, compound: true, tips: 'Balanceo, tirón explosivo a la cadera, transición rápida y fondo arriba. Descansa completo entre intentos.' },
+  { id: 'bw_dips', bodyweight: true, name: 'Fondos en paralelas', primary: 'pecho', secondary: ['triceps'], increment: 2.5, compound: true, tips: 'Baja hasta que el hombro quede por debajo del codo. Kg = lastre.' },
+  { id: 'explosive_dips', bodyweight: true, name: 'Fondos explosivos', primary: 'pecho', secondary: ['triceps'], increment: 0, tips: 'Sube lo más rápido posible, como si quisieras despegar las manos.' },
+  { id: 'straight_bar_dip', bodyweight: true, name: 'Fondos en barra recta', primary: 'triceps', secondary: ['pecho'], increment: 0, tips: 'Encima de la barra, baja el pecho hacia ella y empuja. Es la parte final del muscle-up.' },
+  { id: 'bw_pushup', bodyweight: true, name: 'Flexiones', primary: 'pecho', secondary: ['triceps'], increment: 0, tips: 'Cuerpo recto de cabeza a talones, pecho al suelo. Nunca al fallo: deja 2-3 en reserva.' },
+  { id: 'diamond_pushup', bodyweight: true, name: 'Flexiones diamante', primary: 'triceps', secondary: ['pecho'], increment: 0, tips: 'Manos juntas formando un rombo bajo el pecho.' },
+  { id: 'archer_pushup', bodyweight: true, name: 'Flexiones arqueras', primary: 'pecho', secondary: ['triceps'], increment: 0, unilateral: true, tips: 'Manos muy abiertas; baja hacia un lado con el otro brazo casi recto. Reps por lado.' },
+  { id: 'pike_pushup', bodyweight: true, name: 'Flexiones pike (hombro)', primary: 'hombros', secondary: ['triceps'], increment: 0, tips: 'Cadera alta en V invertida; baja la cabeza entre las manos. Pies en un banco para más dificultad.' },
+  { id: 'hollow', bodyweight: true, timed: true, name: 'Hollow hold', primary: 'core', increment: 0, tips: 'Tumbado, lumbar pegada al suelo, piernas y hombros despegados. Anota los segundos.' },
+  { id: 'lsit', bodyweight: true, timed: true, name: 'L-sit en paralelas', primary: 'core', increment: 0, tips: 'Brazos bloqueados, piernas estiradas al frente (o recogidas si no llegas). Anota los segundos.' }
 ]
 
 const byId = new Map(EXERCISES.map(e => [e.id, e]))

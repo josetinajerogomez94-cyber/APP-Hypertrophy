@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { db } from '../../persistence/db'
 import { MACROCYCLE, toISODate } from '../../domain/program'
+import { CALI_PHASES } from '../../domain/calisthenics'
 import { getExercise } from '../../domain/exercises'
 import type { SessionExercise, SetEntry, WorkoutSession } from '../../domain/types'
 import { sessionSeconds } from '../../app/training'
@@ -13,7 +14,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 function baseIdOf(s: WorkoutSession, ex: SessionExercise): string {
   if (ex.key.startsWith('extra')) return ex.exerciseId
   const [dayId, idx] = ex.key.split(':')
-  const day = MACROCYCLE.flatMap(m => m.days).find(d => d.id === dayId)
+  const day = [...MACROCYCLE, ...CALI_PHASES].flatMap(m => m.days).find(d => d.id === dayId)
   return day?.items[Number(idx)]?.ex ?? ex.exerciseId
 }
 

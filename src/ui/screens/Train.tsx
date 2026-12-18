@@ -15,6 +15,7 @@ import { beep, unlockAudio } from '../../app/sound'
 import { useActiveSession, useFinishedSessions, useProfile, useRMs, useSettings, useTick } from '../hooks'
 import { RmTestForm } from '../components/RmTestForm'
 import { warmupFor } from '../../domain/warmups'
+import { findMeso } from '../../domain/plans'
 import { plannedFor } from '../../domain/schedule'
 import { Sheet, NumInput } from '../components/Sheet'
 import { lockScreenActive, notifyRestEnd, setRestConfig, startRestAudio, stopRestAudio } from '../../app/restAlert'
@@ -145,6 +146,12 @@ function PickWorkout() {
         </ul>
         <button className="btn primary mt" disabled={starting} onClick={start}>Empezar entrenamiento</button>
       </section>
+
+      <section className="card">
+        <div className="row"><b className="grow">🤸 Calistenia (complemento)</b>
+          <button className="btn small" onClick={() => { useUI.getState().setPlanSection('cali'); useUI.getState().setTab('plan') }}>Abrir</button></div>
+        <p className="tiny muted mb0">Rutina aparte de 2 días para trabajar el muscle-up y las flexiones cuando te apetezca.</p>
+      </section>
     </>
   )
 }
@@ -183,7 +190,7 @@ function ActiveWorkout({ initial }: { initial: WorkoutSession }) {
   }, [settings?.lockScreenTimer, settings?.sound, settings?.restNotify])
 
   const save = (next: WorkoutSession) => { setS(next); db.sessions.put(next) }
-  const meso = MACROCYCLE.find(m => m.id === s.mesoId)!
+  const meso = findMeso(s.mesoId)!
   const week = meso.weeks[s.weekIndex]
   const day = meso.days.find(d => d.id === s.dayId)!
   const paused = !!s.pausedAt
@@ -391,7 +398,7 @@ function ExerciseCard({ ex, index, session, history, rms, baseId, onChange, onRe
         </details>
       )}
 
-      <div className="set-head"><span>#</span><span>Kg</span><span>Reps</span><span>RIR</span><span /></div>
+      <div className="set-head"><span>#</span><span>{def.bodyweight ? 'Lastre' : 'Kg'}</span><span>{def.timed ? 'Seg' : 'Reps'}</span><span>RIR</span><span /></div>
       {ex.entries.map((e, i) => (
         <div key={i} className={`set-row${e.done ? ' done' : ''}${errRow === i ? ' err' : ''}`}>
           <span className="num">{i + 1}</span>

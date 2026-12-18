@@ -50,6 +50,8 @@ export interface AppSettings {
   lockScreenTimer?: boolean
   /** notificación al terminar el descanso */
   restNotify?: boolean
+  /** fase actual de calistenia (1-4) */
+  caliPhase?: number
 }
 
 export interface MetaRow { id: 'meta'; schemaVersion: number; createdAt: ISODateTime }
@@ -104,6 +106,8 @@ export interface RmTest {
   rir: number
   e1rm: number
 }
+
+export interface CaliTest { id: string; date: number; pullups: number; dips: number; pushups: number; c2b?: number | null; sbDips?: number | null; muscleUps?: number | null }
 
 export interface Measurement { id: string; type: 'weight'; date: number; value: number }
 

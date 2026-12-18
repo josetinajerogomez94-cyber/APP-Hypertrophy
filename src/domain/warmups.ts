@@ -41,7 +41,17 @@ export const WARMUPS: Record<string, Warmup> = {
 }
 
 /** Calentamiento que corresponde a un día del plan. */
+WARMUPS.cali = { id: 'cali', title: 'Calistenia · muñecas, escápulas y hombros', steps: [
+  { name: 'Movilidad de muñecas', dose: '30 s', tip: 'Círculos y apoyos suaves en el suelo con los dedos hacia delante y hacia atrás.' },
+  { name: 'Dislocaciones con goma', dose: '10' },
+  { name: 'Colgarse de la barra (activo)', dose: '20 s', tip: 'Hombros lejos de las orejas.' },
+  { name: 'Dominadas escapulares', dose: '8', tip: 'Colgado con brazos rectos, sube y baja solo moviendo las escápulas.' },
+  { name: 'Flexiones con escápulas (push-up plus)', dose: '10', tip: 'En posición de flexión, separa y junta las escápulas sin doblar codos.' },
+  { name: 'Fondos de apoyo en paralelas', dose: '20 s', tip: 'Brazos bloqueados, hombros abajo.' }
+] }
+
 export function warmupFor(dayName: string): Warmup {
+  if (dayName.includes('calistenia')) return WARMUPS.cali
   if (dayName === 'Torso B') return WARMUPS.torsoB
   if (dayName.startsWith('Torso')) return WARMUPS.torsoA
   if (dayName === 'Pierna B') return WARMUPS.piernaB

@@ -22,6 +22,8 @@ interface UIState {
   tab: Tab
   setTab: (t: Tab) => void
   pick: TrainPick | null
+  planSection: 'macro' | 'rm' | 'cali'
+  setPlanSection: (s: 'macro' | 'rm' | 'cali') => void
   setPick: (p: TrainPick | null) => void
   updateReady: boolean
   offlineReady: boolean
@@ -34,6 +36,8 @@ export const useUI = create<UIState>(set => ({
   setTab: tab => { window.location.hash = `#/${tab}`; set({ tab }); document.querySelector('.main')?.scrollTo(0, 0) },
   pick: null,
   setPick: pick => set({ pick }),
+  planSection: 'macro',
+  setPlanSection: planSection => set({ planSection }),
   updateReady: false, offlineReady: false, applyUpdate: null,
   setUpdate: p => set(p)
 }))
