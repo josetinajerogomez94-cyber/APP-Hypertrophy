@@ -124,7 +124,10 @@ export const EXERCISES: ExerciseDef[] = [
   // Brazos
   { id: 'db_curl', name: 'Curl con mancuernas', primary: 'biceps', increment: 1, tips: 'Supina la muñeca al subir.' },
   { id: 'cable_curl', name: 'Curl en polea', primary: 'biceps', increment: 2.5, tips: 'Codos fijos; tensión constante.' },
-  { id: 'db_overhead_ext', name: 'Extensión de tríceps con mancuerna sobre la cabeza', primary: 'triceps', increment: 1, tips: 'Sentado, mancuerna con las dos manos detrás de la cabeza.' },
+  { id: 'db_overhead_ext', name: 'Extensión de tríceps tras nuca con mancuerna', primary: 'triceps', increment: 1, tips: 'Sentado y con la espalda apoyada, una mancuerna con las dos manos detrás de la cabeza. Codos apuntando al techo; baja hasta notar el estiramiento.' },
+  { id: 'db_kickback', name: 'Patada de tríceps con mancuerna', primary: 'triceps', increment: 1, unilateral: true, tips: 'Torso inclinado con apoyo en el banco, codo pegado al costado; extiende el brazo hacia atrás y aprieta 1 s. Reps por brazo.' },
+  { id: 'plank', bodyweight: true, timed: true, name: 'Plancha', primary: 'core', increment: 0, tips: 'Antebrazos en el suelo, cuerpo recto, aprieta glúteos y abdomen. Anota los segundos.' },
+  { id: 'ab_wheel', bodyweight: true, name: 'Rueda abdominal', primary: 'core', increment: 0, tips: 'De rodillas, avanza con la rueda sin hundir la lumbar y vuelve tirando con el abdomen.' },
 
   // ---- Calistenia (kg = lastre; 0 si solo tu peso) ----
   { id: 'bw_pullup', bodyweight: true, name: 'Dominadas estrictas', primary: 'espalda', secondary: ['biceps'], increment: 2.5, compound: true, tips: 'Desde brazos totalmente estirados hasta barbilla por encima de la barra, sin balanceo. Kg = lastre.' },

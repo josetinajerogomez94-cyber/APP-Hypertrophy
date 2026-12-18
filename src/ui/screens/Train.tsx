@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { db } from '../../persistence/db'
 import { updateSettings } from '../../persistence/bootstrap'
 import { useUI } from '../../app/store'
-import { MACROCYCLE, calendarPosition, estimateMinutes, resolveTarget, warmupRamp } from '../../domain/program'
+import { MACROCYCLE, calendarPosition, estimateMinutes, isMainSession, resolveTarget, warmupRamp } from '../../domain/program'
 import { getExercise } from '../../domain/exercises'
 import { ExerciseByMuscle, ExerciseOptions } from '../components/ExerciseOptions'
 import { suggestNext } from '../../domain/progression'
@@ -179,7 +179,7 @@ function useWakeLock(enabled: boolean) {
 function ActiveWorkout({ initial }: { initial: WorkoutSession }) {
   const [s, setS] = useState(initial)
   const settings = useSettings()
-  const history = useFinishedSessions()
+  const allHistory = useFinishedSessions()
   const rms = useRMs()
   const [finishOpen, setFinishOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
@@ -189,6 +189,8 @@ function ActiveWorkout({ initial }: { initial: WorkoutSession }) {
     setRestConfig({ lockScreen: settings?.lockScreenTimer === true, sound: settings?.sound !== false, notify: settings?.restNotify === true })
   }, [settings?.lockScreenTimer, settings?.sound, settings?.restNotify])
 
+  // Historial del mismo tipo: la calistenia y la rutina principal no se mezclan (pesos sugeridos y récords)
+  const history = useMemo(() => allHistory?.filter(h => isMainSession(h.mesoId) === isMainSession(s.mesoId)), [allHistory, s.mesoId])
   const save = (next: WorkoutSession) => { setS(next); db.sessions.put(next) }
   const meso = findMeso(s.mesoId)!
   const week = meso.weeks[s.weekIndex]

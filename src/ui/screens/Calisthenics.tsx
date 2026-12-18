@@ -21,6 +21,7 @@ export function Calisthenics({ settings }: { settings: AppSettings }) {
   if (!tests || active === undefined) return <p className="muted">Cargando…</p>
 
   const phaseIdx = Math.min(3, Math.max(0, (settings.caliPhase ?? 1) - 1))
+  const plan = settings.caliDays ?? 2
   const phase = CALI_PHASES[phaseIdx]
   const last = tests[0] ?? null
   const maxes: CaliMaxes | null = last ? { pullups: last.pullups, dips: last.dips, pushups: last.pushups, c2b: last.c2b ?? undefined, sbDips: last.sbDips ?? undefined, muscleUps: last.muscleUps ?? undefined } : null
@@ -37,8 +38,12 @@ export function Calisthenics({ settings }: { settings: AppSettings }) {
     <>
       <section className="card">
         <h2>🤸 Calistenia</h2>
-        <p className="small mb0">Complemento <b>opcional</b> de <b>tren superior</b> para tus días libres: no cambia tu rutina. Objetivos: <b>sacar el muscle-up</b>, <b>{PUSHUP_GOAL} flexiones seguidas</b> y más <b>hombro y brazos</b>.</p>
-        <p className="tiny muted mt mb0">Sin nada de pierna. ~45 min. Mejor en días que no tengas torso al día siguiente; vale en el gimnasio o en un parque con barra y paralelas (y tu goma).</p>
+        <p className="small mb0">Complemento <b>opcional</b> para tus días libres, <b>totalmente aparte</b> de tu rutina: no cambia los mesociclos, los RM ni los pesos que te sugiere la rutina principal.</p>
+        <ul className="small mt mb0" style={{ paddingLeft: '1.1rem' }}>
+          <li><b>Calistenia</b> para espalda (dominadas → muscle-up), pecho (flexiones) y fondos.</li>
+          <li><b>Brazos con mancuernas:</b> curl, martillo, tras nuca y patada de tríceps.</li>
+          <li><b>Abdomen</b> en todas las sesiones. Sin pierna. ~45 min.</li>
+        </ul>
       </section>
 
       {!last && (
@@ -78,11 +83,21 @@ export function Calisthenics({ settings }: { settings: AppSettings }) {
         </details>
       </section>
 
-      {phase.days.map((d, i) => {
+      <section className="card">
+        <h2>¿Cuántos días esta semana?</h2>
+        <div className="seg" role="group" aria-label="Plan de calistenia">
+          <button aria-pressed={plan === 2} onClick={() => updateSettings(db, { caliDays: 2 })}>Plan de 2 días</button>
+          <button aria-pressed={plan === 1} onClick={() => updateSettings(db, { caliDays: 1 })}>Plan de 1 día</button>
+        </div>
+        <p className="tiny muted mt mb0">{plan === 2 ? 'Día A (espalda y bíceps) y día B (pecho y tríceps). Si puedes, deja al menos un día entre los dos.' : 'Una sesión completa para no perder la constancia las semanas que vas justo de tiempo.'}</p>
+      </section>
+
+      {phase.days.map((d, i) => ({ d, i })).filter(({ i }) => (plan === 2 ? i < 2 : i === 2)).map(({ d, i }) => {
         const min = estimateMinutes(d.items.map(p => resolveTarget(phase, 0, p)))
+        const label = i === 2 ? 'Sesión completa' : `Día ${i === 0 ? 'A' : 'B'}`
         return (
           <section key={d.id} className="card">
-            <div className="h-row"><h2 className="mb0">Día {i === 0 ? 'A' : 'B'} · {d.focus}</h2><span className="chip">≈{min}′</span></div>
+            <div className="h-row"><div><h2 className="mb0">{label} · {d.name.replace(' (calistenia)', '')}</h2><div className="tiny muted">{d.focus}</div></div><span className="chip">≈{min}′</span></div>
             <ul className="list">
               {d.items.map((p, k) => {
                 const ex = getExercise(p.ex)
@@ -95,7 +110,7 @@ export function Calisthenics({ settings }: { settings: AppSettings }) {
                 )
               })}
             </ul>
-            <button className="btn primary mt" onClick={() => start(i)}>{active ? 'Ya tienes un entreno en curso' : `Empezar día ${i === 0 ? 'A' : 'B'}`}</button>
+            <button className="btn primary mt" onClick={() => start(i)}>{active ? 'Ya tienes un entreno en curso' : `Empezar ${i === 2 ? 'sesión completa' : `día ${i === 0 ? 'A' : 'B'}`}`}</button>
           </section>
         )
       })}

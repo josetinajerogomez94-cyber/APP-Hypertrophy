@@ -2,8 +2,10 @@ import type { Mesocycle, Prescription } from './program'
 
 /**
  * CALISTENIA (complemento opcional, aparte de la rutina principal)
- * Solo tren superior. Objetivos: sacar el muscle-up, máximo de flexiones, y más hombro y brazos.
- * 2 días: A = tirón / muscle-up + bíceps + deltoides posterior · B = empuje / flexiones + hombro + tríceps. ~45 min.
+ * Calistenia para espalda (dominadas → muscle-up), pecho (flexiones) y fondos;
+ * brazos con mancuernas (curl, martillo, tras nuca, patada) y abdomen. Sin pierna. ~45 min.
+ * Dos planes: 2 días/semana (A = espalda y bíceps · B = pecho y tríceps) o 1 día (completo).
+ * Totalmente aparte: no afecta a la rutina principal, los RM ni los mesociclos.
  * 4 fases: solo se pasa a la siguiente al cumplir su objetivo (lo decide el usuario).
  * kg = lastre (0 = solo tu peso). Los isométricos se apuntan en segundos en la columna de reps.
  */
@@ -27,19 +29,31 @@ export const CALI_PHASES: CaliPhase[] = [
     description: 'Construye la fuerza de tirón y empuje con tu peso y el agarre falso que necesitarás para el muscle-up.',
     criteria: [{ key: 'pullups', label: 'Dominadas estrictas', target: 10 }, { key: 'dips', label: 'Fondos en paralelas', target: 15 }],
     days: [
-      { id: 'cali1a', name: 'Tirón (calistenia)', focus: 'Dominadas, bíceps y deltoides posterior', items: [
+      { id: 'cali1a', name: 'Espalda y bíceps (calistenia)', focus: 'Dominadas / muscle-up, bíceps con mancuernas y abdomen', items: [
         P('bw_pullup', 4, [4, 10], 120, 'Deja 1-2 repeticiones en reserva en cada serie.'),
-        P('neg_pullup', 2, [3, 5], 90),
-        P('chinup', 3, [5, 8], 90),
-        P('bw_curl', 3, [8, 12], 60),
-        P('band_face_pull', 3, [15, 20], 45)
+        P('neg_pullup', 2, [3, 5], 90, 'Bajada de 5 s.'),
+        P('aus_row', 2, [8, 12], 75),
+        P('db_curl', 3, [8, 12], 60),
+        P('hammer', 2, [10, 12], 45),
+        P('hanging_raise', 3, [8, 12], 45, 'También te da agarre y control para el muscle-up.')
       ] },
-      { id: 'cali1b', name: 'Empuje (calistenia)', focus: 'Fondos, flexiones, hombro y tríceps', items: [
-        P('bw_dips', 4, [6, 12], 120),
+      { id: 'cali1b', name: 'Pecho y tríceps (calistenia)', focus: 'Fondos, flexiones, tríceps con mancuernas y abdomen', items: [
+        P('bw_dips', 3, [6, 12], 90),
         P('bw_pushup', 3, [10, 20], 75, 'Al 60 % de tu máximo (te lo calcula el test).'),
-        P('pike_pushup', 3, [6, 10], 75),
-        P('band_lateral', 3, [15, 20], 45),
-        P('diamond_pushup', 3, [6, 12], 60)
+        P('diamond_pushup', 2, [6, 12], 45),
+        P('db_overhead_ext', 3, [10, 12], 60),
+        P('db_kickback', 2, [12, 15], 45, 'Reps por brazo.'),
+        P('hollow', 2, [20, 40], 45, 'Segundos.'),
+        P('ab_wheel', 2, [8, 12], 45)
+      ] },
+      { id: 'cali1c', name: 'Completo (calistenia)', focus: 'Plan de 1 día: tirón, empuje, brazos y abdomen', items: [
+        P('bw_pullup', 3, [4, 10], 120, 'Deja 1-2 repeticiones en reserva en cada serie.'),
+        P('neg_pullup', 2, [3, 5], 90, 'Bajada de 5 s.'),
+        P('bw_dips', 3, [6, 12], 90),
+        P('bw_pushup', 2, [10, 20], 75, 'Al 60 % de tu máximo (te lo calcula el test).'),
+        P('db_curl', 2, [8, 12], 45),
+        P('db_overhead_ext', 2, [10, 12], 45),
+        P('hanging_raise', 2, [8, 12], 45)
       ] }
     ]
   },
@@ -49,21 +63,31 @@ export const CALI_PHASES: CaliPhase[] = [
     description: 'El muscle-up necesita tirar rápido y alto. Aquí entrenas la velocidad y la altura del tirón.',
     criteria: [{ key: 'c2b', label: 'Dominadas al pecho', target: 5 }],
     days: [
-      { id: 'cali2a', name: 'Tirón (calistenia)', focus: 'Tirón explosivo, bíceps y deltoides posterior', items: [
+      { id: 'cali2a', name: 'Espalda y bíceps (calistenia)', focus: 'Dominadas / muscle-up, bíceps con mancuernas y abdomen', items: [
         P('explosive_pullup', 4, [3, 5], 120, 'Calidad máxima: para la serie si la barra ya no llega al pecho.'),
-        P('band_c2b', 2, [4, 6], 90),
-        P('chinup', 3, [6, 10], 75, 'Con lastre si haces más de 10.'),
-        P('kip_swing', 2, [8, 10], 45),
-        P('bw_curl', 3, [10, 12], 60),
-        P('band_face_pull', 2, [15, 20], 45)
+        P('band_c2b', 2, [4, 6], 75),
+        P('bw_pullup', 2, [5, 8], 90, 'Con lastre si haces más de 8.'),
+        P('db_curl', 3, [8, 12], 60),
+        P('hammer', 2, [10, 12], 45),
+        P('hanging_raise', 3, [8, 12], 45, 'También te da agarre y control para el muscle-up.')
       ] },
-      { id: 'cali2b', name: 'Empuje (calistenia)', focus: 'Fondos, flexiones, hombro y tríceps', items: [
-        P('bw_dips', 3, [10, 15], 120, 'Con lastre si haces más de 15.'),
-        P('bw_pushup', 3, [12, 25], 60, 'Al 60 % de tu máximo.'),
-        P('archer_pushup', 2, [4, 6], 60, 'Reps por lado.'),
-        P('elevated_pike', 3, [6, 10], 75),
-        P('band_lateral', 3, [15, 20], 45),
-        P('bw_tri_ext', 2, [8, 12], 60)
+      { id: 'cali2b', name: 'Pecho y tríceps (calistenia)', focus: 'Fondos, flexiones, tríceps con mancuernas y abdomen', items: [
+        P('bw_dips', 3, [10, 15], 90, 'Con lastre si haces más de 15.'),
+        P('bw_pushup', 3, [12, 25], 75, 'Al 60 % de tu máximo.'),
+        P('archer_pushup', 2, [4, 6], 45, 'Reps por lado.'),
+        P('db_overhead_ext', 3, [10, 12], 60),
+        P('db_kickback', 2, [12, 15], 45, 'Reps por brazo.'),
+        P('hollow', 2, [20, 40], 45, 'Segundos.'),
+        P('ab_wheel', 2, [8, 12], 45)
+      ] },
+      { id: 'cali2c', name: 'Completo (calistenia)', focus: 'Plan de 1 día: tirón, empuje, brazos y abdomen', items: [
+        P('explosive_pullup', 3, [3, 5], 120, 'Calidad máxima: para la serie si la barra ya no llega al pecho.'),
+        P('band_c2b', 2, [4, 6], 75),
+        P('bw_dips', 3, [10, 15], 90, 'Con lastre si haces más de 15.'),
+        P('bw_pushup', 2, [12, 25], 75, 'Al 60 % de tu máximo.'),
+        P('db_curl', 2, [8, 12], 45),
+        P('db_overhead_ext', 2, [10, 12], 45),
+        P('hanging_raise', 2, [8, 12], 45)
       ] }
     ]
   },
@@ -73,21 +97,31 @@ export const CALI_PHASES: CaliPhase[] = [
     description: 'La parte más técnica: pasar de estar colgado a estar encima de la barra.',
     criteria: [{ key: 'sbDips', label: 'Fondos en barra recta', target: 10 }, { key: 'c2b', label: 'Dominadas al pecho', target: 8 }],
     days: [
-      { id: 'cali3a', name: 'Tirón (calistenia)', focus: 'Transición del muscle-up y bíceps', items: [
-        P('low_bar_transition', 2, [5, 6], 60),
-        P('neg_muscleup', 3, [2, 3], 105, 'Bajada de 5 s.'),
+      { id: 'cali3a', name: 'Espalda y bíceps (calistenia)', focus: 'Dominadas / muscle-up, bíceps con mancuernas y abdomen', items: [
+        P('neg_muscleup', 3, [2, 3], 120, 'Bajada de 5 s.'),
         P('band_muscleup', 2, [2, 3], 120),
-        P('explosive_pullup', 3, [3, 4], 90, 'Barra al ombligo.'),
-        P('chinup', 3, [6, 10], 75, 'Con lastre.'),
-        P('bw_curl', 2, [10, 12], 60)
+        P('low_bar_transition', 2, [5, 6], 60),
+        P('db_curl', 3, [8, 12], 60),
+        P('hammer', 2, [10, 12], 45),
+        P('hanging_raise', 3, [8, 12], 45, 'También te da agarre y control para el muscle-up.')
       ] },
-      { id: 'cali3b', name: 'Empuje (calistenia)', focus: 'Fondos en barra, flexiones, hombro y tríceps', items: [
-        P('straight_bar_dip', 4, [6, 10], 90),
-        P('bw_pushup', 3, [15, 30], 60, 'Al 60 % de tu máximo.'),
-        P('wall_hs', 2, [20, 40], 60, 'Segundos.'),
-        P('elevated_pike', 3, [6, 10], 75),
-        P('band_lateral', 3, [15, 20], 45),
-        P('diamond_pushup', 2, [8, 15], 60)
+      { id: 'cali3b', name: 'Pecho y tríceps (calistenia)', focus: 'Fondos, flexiones, tríceps con mancuernas y abdomen', items: [
+        P('straight_bar_dip', 3, [6, 10], 90),
+        P('bw_pushup', 3, [15, 30], 75, 'Al 60 % de tu máximo.'),
+        P('archer_pushup', 2, [5, 8], 45, 'Reps por lado.'),
+        P('db_overhead_ext', 3, [10, 12], 60),
+        P('db_kickback', 2, [12, 15], 45, 'Reps por brazo.'),
+        P('hollow', 2, [20, 40], 45, 'Segundos.'),
+        P('ab_wheel', 2, [8, 12], 45)
+      ] },
+      { id: 'cali3c', name: 'Completo (calistenia)', focus: 'Plan de 1 día: tirón, empuje, brazos y abdomen', items: [
+        P('neg_muscleup', 3, [2, 3], 120, 'Bajada de 5 s.'),
+        P('band_muscleup', 2, [2, 3], 120),
+        P('straight_bar_dip', 3, [6, 10], 90),
+        P('bw_pushup', 2, [15, 30], 75, 'Al 60 % de tu máximo.'),
+        P('db_curl', 2, [8, 12], 45),
+        P('db_overhead_ext', 2, [10, 12], 45),
+        P('hanging_raise', 2, [8, 12], 45)
       ] }
     ]
   },
@@ -97,20 +131,31 @@ export const CALI_PHASES: CaliPhase[] = [
     description: 'Ya tienes las piezas. Ahora repeticiones sueltas de calidad con descanso completo y, poco a poco, series cortas.',
     criteria: [{ key: 'muscleUps', label: 'Muscle-ups seguidos', target: 5 }],
     days: [
-      { id: 'cali4a', name: 'Tirón (calistenia)', focus: 'Muscle-up, bíceps y deltoides posterior', items: [
-        P('muscle_up', 5, [1, 3], 120, 'Para en cuanto la técnica se rompa.'),
+      { id: 'cali4a', name: 'Espalda y bíceps (calistenia)', focus: 'Dominadas / muscle-up, bíceps con mancuernas y abdomen', items: [
+        P('muscle_up', 4, [1, 3], 120, 'Para en cuanto la técnica se rompa.'),
         P('neg_muscleup', 2, [2, 3], 90),
-        P('chinup', 3, [6, 10], 90, 'Con lastre.'),
-        P('bw_curl', 3, [10, 12], 60),
-        P('band_face_pull', 2, [15, 20], 45)
+        P('bw_pullup', 2, [5, 8], 90, 'Con lastre.'),
+        P('db_curl', 3, [8, 12], 60),
+        P('hammer', 2, [10, 12], 45),
+        P('hanging_raise', 3, [8, 12], 45, 'También te da agarre y control para el muscle-up.')
       ] },
-      { id: 'cali4b', name: 'Empuje (calistenia)', focus: 'Fondos en barra, flexiones, hombro y tríceps', items: [
+      { id: 'cali4b', name: 'Pecho y tríceps (calistenia)', focus: 'Fondos, flexiones, tríceps con mancuernas y abdomen', items: [
         P('straight_bar_dip', 3, [10, 15], 90),
-        P('bw_pushup', 3, [20, 35], 60, 'Al 60 % de tu máximo.'),
-        P('hspu_neg', 3, [3, 5], 90),
-        P('wall_hs', 2, [30, 45], 60, 'Segundos.'),
-        P('band_lateral', 3, [15, 20], 45),
-        P('bw_tri_ext', 3, [8, 12], 60)
+        P('bw_pushup', 3, [20, 35], 75, 'Al 60 % de tu máximo.'),
+        P('archer_pushup', 2, [6, 10], 45, 'Reps por lado.'),
+        P('db_overhead_ext', 3, [10, 12], 60),
+        P('db_kickback', 2, [12, 15], 45, 'Reps por brazo.'),
+        P('hollow', 2, [20, 40], 45, 'Segundos.'),
+        P('ab_wheel', 2, [8, 12], 45)
+      ] },
+      { id: 'cali4c', name: 'Completo (calistenia)', focus: 'Plan de 1 día: tirón, empuje, brazos y abdomen', items: [
+        P('muscle_up', 3, [1, 3], 120, 'Para en cuanto la técnica se rompa.'),
+        P('neg_muscleup', 2, [2, 3], 90),
+        P('straight_bar_dip', 3, [10, 15], 90),
+        P('bw_pushup', 2, [20, 35], 75, 'Al 60 % de tu máximo.'),
+        P('db_curl', 2, [8, 12], 45),
+        P('db_overhead_ext', 2, [10, 12], 45),
+        P('hanging_raise', 2, [8, 12], 45)
       ] }
     ]
   }

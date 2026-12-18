@@ -1,6 +1,6 @@
 import { v4 as uuid } from 'uuid'
 import { db } from '../persistence/db'
-import { MACROCYCLE, resolveTarget, roundLoad } from '../domain/program'
+import { MACROCYCLE, isMainSession, resolveTarget, roundLoad } from '../domain/program'
 import { CALI_PHASES, pushupReps } from '../domain/calisthenics'
 import { getExercise } from '../domain/exercises'
 import { suggestNext } from '../domain/progression'
@@ -42,7 +42,7 @@ export async function buildSession(mesoIdx: number, weekIdx: number, dayIdx: num
   const meso = MACROCYCLE[mesoIdx]
   const day = meso.days[dayIdx]
   const week = meso.weeks[weekIdx]
-  const history = await finishedSessions()
+  const history = (await finishedSessions()).filter(h => isMainSession(h.mesoId)) // la calistenia no influye
   const rms = await currentRMs()
   const exercises: SessionExercise[] = day.items.map((p, i) => {
     const t = resolveTarget(meso, weekIdx, p)
@@ -98,7 +98,7 @@ export const lastCaliTest = () => db.caliTests.orderBy('date').last()
 export async function buildCaliSession(phaseIdx: number, dayIdx: number): Promise<WorkoutSession> {
   const phase = CALI_PHASES[phaseIdx]
   const day = phase.days[dayIdx]
-  const history = await finishedSessions()
+  const history = (await finishedSessions()).filter(h => !isMainSession(h.mesoId)) // solo calistenia
   const test = await lastCaliTest()
   const exercises: SessionExercise[] = day.items.map((p, i) => {
     const t = resolveTarget(phase, 0, p)

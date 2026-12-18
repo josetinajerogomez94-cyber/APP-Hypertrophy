@@ -147,18 +147,20 @@ describe('variantes', () => {
 import { CALI_PHASES, phaseDone, pushupReps } from '../../src/domain/calisthenics'
 import { findMeso } from '../../src/domain/plans'
 describe('calistenia', () => {
-  it('4 fases de 2 días, solo tren superior y ~45 min', () => {
+  it('4 fases con plan de 2 días + plan de 1 día, sin pierna, con brazos con mancuernas y abdomen, ~45 min', () => {
     const ids = new Set(EXERCISES.map(e => e.id))
     expect(CALI_PHASES).toHaveLength(4)
     for (const p of CALI_PHASES) {
-      expect(p.days).toHaveLength(2)
+      expect(p.days).toHaveLength(3)
       expect(findMeso(p.id)).toBe(p)
       for (const d of p.days) {
         for (const it of d.items) expect(ids.has(it.ex), it.ex).toBe(true)
-        for (const it of d.items) expect(['cuadriceps', 'isquios', 'gluteos', 'gemelos', 'core'].includes(getExercise(it.ex).primary) && it.ex !== 'kip_swing', `${d.name}: ${it.ex}`).toBe(false)
+        for (const it of d.items) expect(['cuadriceps', 'isquios', 'gluteos', 'gemelos'].includes(getExercise(it.ex).primary), `${d.name}: ${it.ex}`).toBe(false)
+        expect(d.items.some(it => getExercise(it.ex).primary === 'core'), `${p.short} ${d.name}: abdomen`).toBe(true)
+        expect(d.items.some(it => ['biceps', 'triceps'].includes(getExercise(it.ex).primary) && !getExercise(it.ex).bodyweight), `${p.short} ${d.name}: mancuernas`).toBe(true)
         const min = estimateMinutes(d.items.map(x => resolveTarget(p, 0, x)))
-        expect(min, `${p.short} ${d.name}`).toBeGreaterThanOrEqual(40)
-        expect(min, `${p.short} ${d.name}`).toBeLessThanOrEqual(46)
+        expect(min, `${p.short} ${d.name}`).toBeGreaterThanOrEqual(42)
+        expect(min, `${p.short} ${d.name}`).toBeLessThanOrEqual(47)
       }
     }
   })

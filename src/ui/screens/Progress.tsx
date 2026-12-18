@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { db } from '../../persistence/db'
-import { MACROCYCLE, weeklyVolume } from '../../domain/program'
+import { MACROCYCLE, isMainSession, weeklyVolume } from '../../domain/program'
 import { getExercise, MUSCLES, type Muscle } from '../../domain/exercises'
 import { calcularE1RM } from '../../domain/e1rm'
 import { formatClock, sessionSeconds, sessionVolume } from '../../app/training'
@@ -24,7 +24,7 @@ export default function Progress() {
 
   const totalMin = Math.round(sessions.reduce((n, s) => n + sessionSeconds(s), 0) / 60)
   const from = startOfWeek(weekOffset), to = startOfWeek(weekOffset + 1)
-  const inWeek = sessions.filter(s => s.startedAt >= from && s.startedAt < to)
+  const inWeek = sessions.filter(s => s.startedAt >= from && s.startedAt < to && isMainSession(s.mesoId)) // sin calistenia
   const done = muscleSets(inWeek, settings.secondaryMuscleWeight)
   const meso = MACROCYCLE[settings.currentMeso ?? 0]
   const planned = weeklyVolume(meso, 1, settings.secondaryMuscleWeight)

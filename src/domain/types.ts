@@ -52,6 +52,8 @@ export interface AppSettings {
   restNotify?: boolean
   /** fase actual de calistenia (1-4) */
   caliPhase?: number
+  /** plan de calistenia: 2 días por semana o 1 día */
+  caliDays?: 1 | 2
 }
 
 export interface MetaRow { id: 'meta'; schemaVersion: number; createdAt: ISODateTime }
