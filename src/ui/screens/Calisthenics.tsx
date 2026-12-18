@@ -37,8 +37,8 @@ export function Calisthenics({ settings }: { settings: AppSettings }) {
     <>
       <section className="card">
         <h2>🤸 Calistenia</h2>
-        <p className="small mb0">Complemento <b>opcional</b> para los días que te apetezca: no cambia tu rutina. Objetivos: <b>sacar el muscle-up</b> y <b>{PUSHUP_GOAL} flexiones seguidas</b>.</p>
-        <p className="tiny muted mt mb0">Mejor en días sin pierna pesada al día siguiente, o en casa/parque si tienes barra y paralelas. ~45-55 min.</p>
+        <p className="small mb0">Complemento <b>opcional</b> de <b>tren superior</b> para tus días libres: no cambia tu rutina. Objetivos: <b>sacar el muscle-up</b>, <b>{PUSHUP_GOAL} flexiones seguidas</b> y más <b>hombro y brazos</b>.</p>
+        <p className="tiny muted mt mb0">Sin nada de pierna. ~45 min. Mejor en días que no tengas torso al día siguiente; vale en el gimnasio o en un parque con barra y paralelas (y tu goma).</p>
       </section>
 
       {!last && (

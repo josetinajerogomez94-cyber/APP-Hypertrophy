@@ -147,7 +147,7 @@ describe('variantes', () => {
 import { CALI_PHASES, phaseDone, pushupReps } from '../../src/domain/calisthenics'
 import { findMeso } from '../../src/domain/plans'
 describe('calistenia', () => {
-  it('4 fases de 2 días y ejercicios existentes', () => {
+  it('4 fases de 2 días, solo tren superior y ~45 min', () => {
     const ids = new Set(EXERCISES.map(e => e.id))
     expect(CALI_PHASES).toHaveLength(4)
     for (const p of CALI_PHASES) {
@@ -155,6 +155,10 @@ describe('calistenia', () => {
       expect(findMeso(p.id)).toBe(p)
       for (const d of p.days) {
         for (const it of d.items) expect(ids.has(it.ex), it.ex).toBe(true)
+        for (const it of d.items) expect(['cuadriceps', 'isquios', 'gluteos', 'gemelos', 'core'].includes(getExercise(it.ex).primary) && it.ex !== 'kip_swing', `${d.name}: ${it.ex}`).toBe(false)
+        const min = estimateMinutes(d.items.map(x => resolveTarget(p, 0, x)))
+        expect(min, `${p.short} ${d.name}`).toBeGreaterThanOrEqual(40)
+        expect(min, `${p.short} ${d.name}`).toBeLessThanOrEqual(46)
       }
     }
   })
