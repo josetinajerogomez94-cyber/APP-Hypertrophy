@@ -42,7 +42,7 @@ export function Calisthenics({ settings }: { settings: AppSettings }) {
         <ul className="small mt mb0" style={{ paddingLeft: '1.1rem' }}>
           <li><b>Calistenia</b> para espalda (dominadas → muscle-up), pecho (flexiones) y fondos.</li>
           <li><b>Brazos con mancuernas:</b> curl, martillo, tras nuca y patada de tríceps.</li>
-          <li><b>Abdomen</b> en todas las sesiones. Sin pierna. ~45 min.</li>
+          <li><b>Abdomen</b> en todas las sesiones. Sin pierna. ~60 min.</li>
         </ul>
       </section>
 
