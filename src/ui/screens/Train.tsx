@@ -16,6 +16,7 @@ import { useActiveSession, useFinishedSessions, useProfile, useRMs, useSettings,
 import { RmTestForm } from '../components/RmTestForm'
 import { warmupFor } from '../../domain/warmups'
 import { findMeso } from '../../domain/plans'
+import { adaptSession, fmtRest, planned, previewSwap } from '../../domain/prescription'
 import { plannedFor } from '../../domain/schedule'
 import { Sheet, NumInput } from '../components/Sheet'
 import { lockScreenActive, notifyRestEnd, setRestConfig, startRestAudio, stopRestAudio } from '../../app/restAlert'
@@ -191,7 +192,16 @@ function ActiveWorkout({ initial }: { initial: WorkoutSession }) {
 
   // Historial del mismo tipo: la calistenia y la rutina principal no se mezclan (pesos sugeridos y récords)
   const history = useMemo(() => allHistory?.filter(h => isMainSession(h.mesoId) === isMainSession(s.mesoId)), [allHistory, s.mesoId])
-  const save = (next: WorkoutSession) => { setS(next); db.sessions.put(next) }
+  // Al guardar, los ejercicios aún no empezados ajustan reps y descanso al ejercicio elegido y al orden real
+  const save = (next: WorkoutSession) => { const a = adaptSession(next, isMainSession(next.mesoId)); setS(a); db.sessions.put(a) }
+  useEffect(() => { const a = adaptSession(s, isMainSession(s.mesoId)); if (a !== s) save(a) }, []) // cambios guardados del plan
+  const [orderOpen, setOrderOpen] = useState(false)
+  function move(i: number, d: number) {
+    const j = i + d
+    if (j < 0 || j >= s.exercises.length) return
+    const exs = [...s.exercises]; [exs[i], exs[j]] = [exs[j], exs[i]]
+    save({ ...s, exercises: exs })
+  }
   const meso = findMeso(s.mesoId)!
   const week = meso.weeks[s.weekIndex]
   const day = meso.days.find(d => d.id === s.dayId)!
@@ -244,6 +254,7 @@ function ActiveWorkout({ initial }: { initial: WorkoutSession }) {
       {week.note && !s.deload && <div className="note">{week.note}</div>}
 
       <WarmupCard dayName={day.name} />
+      <button className="btn small ghost" style={{ width: '100%', marginBottom: '.875rem' }} onClick={() => setOrderOpen(true)}>⇅ Cambiar el orden de los ejercicios</button>
 
       {week.test && day.tests?.length ? (
         <section className="card">
@@ -277,6 +288,22 @@ function ActiveWorkout({ initial }: { initial: WorkoutSession }) {
       {addOpen && (
         <Sheet title="Añadir ejercicio" onClose={() => setAddOpen(false)}>
           <ExerciseByMuscle onPick={addExercise} />
+        </Sheet>
+      )}
+      {orderOpen && (
+        <Sheet title="Orden de los ejercicios" onClose={() => setOrderOpen(false)}>
+          <p className="small muted">El primer ejercicio de cada músculo se hace con más peso y menos repeticiones; los siguientes, con más repeticiones y menos descanso. Los ejercicios que aún no has empezado se ajustan solos a su nueva posición. Si empiezas uno antes que otro sin reordenar, la app también lo tiene en cuenta.</p>
+          <ul className="list">
+            {s.exercises.map((e, i) => (
+              <li key={e.key} className="row">
+                <span className="grow small"><b>{i + 1}. {getExercise(e.exerciseId).name}</b>
+                  <div className="tiny muted">{e.entries.length} × {e.reps[0] === e.reps[1] ? e.reps[0] : `${e.reps[0]}-${e.reps[1]}`} · descanso {fmtRest(e.rest)}{e.entries.some(x => x.done) ? ' · empezado' : ''}</div></span>
+                <button className="btn small ghost" aria-label={`Subir ${getExercise(e.exerciseId).name}`} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
+                <button className="btn small ghost" aria-label={`Bajar ${getExercise(e.exerciseId).name}`} disabled={i === s.exercises.length - 1} onClick={() => move(i, 1)}>↓</button>
+              </li>
+            ))}
+          </ul>
+          <button className="btn primary mt" onClick={() => setOrderOpen(false)}>Listo</button>
         </Sheet>
       )}
       {finishOpen && <FinishSheet s={s} history={history ?? []} onClose={() => setFinishOpen(false)} onConfirm={save} />}
@@ -356,10 +383,13 @@ function ExerciseCard({ ex, index, session, history, rms, baseId, onChange, onRe
   }
 
   function swap(id: string, remember: boolean) {
+    const plan = planned(session, ex)
+    const back = plan && id === plan.ex
     const s = suggestNext(lastPerformance(history, id), { reps: ex.reps, rir: ex.rir, deload: session.deload }, id)
     onChange({
-      ...ex, exerciseId: id, pct: id === baseId ? ex.pct : undefined,
-      suggestedKg: id === baseId && ex.pct != null ? pctLoad(ex.pct, rms[id]?.e1rm, id) : s.kg,
+      ...ex, exerciseId: id, pct: back ? plan!.pct : undefined,
+      ...(back ? { reps: plan!.reps, rest: plan!.rest } : {}),
+      suggestedKg: back && plan!.pct != null ? pctLoad(plan!.pct, rms[id]?.e1rm, id) : s.kg,
       entries: ex.entries.map(e => (e.done ? e : { ...e, kg: null }))
     })
     if (remember && !ex.key.startsWith('extra')) {
@@ -390,6 +420,7 @@ function ExerciseCard({ ex, index, session, history, rms, baseId, onChange, onRe
 
       {info && <div className="note">{def.tips ?? 'Técnica controlada y recorrido completo.'}</div>}
       {ex.note && <div className="note">{ex.note}</div>}
+      {ex.adapted && <div className="note warn small">🔄 {ex.adapted}</div>}
       <div className="note ok small">💡 {sug.text}</div>
       {last && <p className="tiny muted mb0">Última vez{lastDate ? ` (${new Date(lastDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })})` : ''}: {last.entries.filter(e => e.done).map(e => `${e.kg}×${e.reps}`).join(' · ')}</p>}
 
@@ -425,25 +456,26 @@ function ExerciseCard({ ex, index, session, history, rms, baseId, onChange, onRe
         <button className="btn small ghost danger" style={{ border: 0 }} onClick={onRemove}>Quitar</button>
       </div>
 
-      {swapOpen && <SwapSheet current={ex.exerciseId} baseId={baseId} canRemember={!ex.key.startsWith('extra')} onPick={swap} onClose={() => setSwapOpen(false)} />}
+      {swapOpen && <SwapSheet current={ex.exerciseId} baseId={baseId} canRemember={!ex.key.startsWith('extra')} onPick={swap} onClose={() => setSwapOpen(false)}
+        preview={id => { const p = previewSwap(session, index, id); return `→ ${p.sets} × ${p.reps[0]}-${p.reps[1]} reps · descanso ${fmtRest(p.rest)}` }} />}
     </section>
   )
 }
 
-function SwapSheet({ current, baseId, canRemember, onPick, onClose }: {
-  current: string; baseId: string; canRemember: boolean; onPick: (id: string, remember: boolean) => void; onClose: () => void
+function SwapSheet({ current, baseId, canRemember, onPick, onClose, preview }: {
+  current: string; baseId: string; canRemember: boolean; onPick: (id: string, remember: boolean) => void; onClose: () => void; preview?: (id: string) => string
 }) {
   const [remember, setRemember] = useState(false)
   return (
     <Sheet title="Cambiar ejercicio" onClose={onClose}>
-      <p className="small muted">¿Máquina o banco ocupado? Elige una variante. Las primeras son las más parecidas.</p>
+      <p className="small muted">¿Máquina ocupada o te apetece otro? Elige cualquier ejercicio del mismo músculo: te indico cómo quedarían las repeticiones y el descanso según su tipo y su posición en la sesión.</p>
       {canRemember && (
         <label className="row small" style={{ fontWeight: 500 }}>
           <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ width: 22, height: 22 }} />
           Usar siempre este cambio en este día del plan
         </label>
       )}
-      <ExerciseOptions baseId={baseId} current={current} onPick={id => onPick(id, remember)} />
+      <ExerciseOptions baseId={baseId} current={current} onPick={id => onPick(id, remember)} preview={preview} />
     </Sheet>
   )
 }

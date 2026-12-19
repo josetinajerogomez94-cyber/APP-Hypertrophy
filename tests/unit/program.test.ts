@@ -175,3 +175,42 @@ describe('calistenia', () => {
     expect(pushupReps(undefined)).toBeNull()
   })
 })
+
+import { adaptSession, exKind, previewSwap } from '../../src/domain/prescription'
+import type { WorkoutSession } from '../../src/domain/types'
+describe('prescripción según ejercicio y orden', () => {
+  const mk = (mesoIdx: number, dayIdx: number): WorkoutSession => {
+    const m = MACROCYCLE[mesoIdx], d = m.days[dayIdx]
+    return { id: 't', status: 'active', startedAt: 0, pausedMs: 0, mesoId: m.id, weekIndex: 1, dayId: d.id, title: '', deload: false, restEndsAt: null,
+      exercises: d.items.map((p, i) => { const t = resolveTarget(m, 1, p); return { key: `${d.id}:${i}`, exerciseId: p.ex, sets: t.sets, reps: t.reps, rir: t.rir, pct: t.pct, rest: t.rest, suggestedKg: null,
+        entries: Array.from({ length: t.sets }, () => ({ kg: null, reps: null, rir: null, done: false })) } }) }
+  }
+  it('si no cambias nada, se respeta la rutina tal cual', () => {
+    for (const [m, d] of [[1, 0], [1, 1], [2, 0], [3, 2], [5, 3]]) { const s = mk(m, d); expect(adaptSession(s, true)).toBe(s) }
+  })
+  it('cambiar elevaciones laterales por press de hombro → rango y descanso de multiarticular', () => {
+    const s = mk(1, 0) // M2 Torso A
+    const i = s.exercises.findIndex(e => e.exerciseId === 'lat_raise')
+    const a = adaptSession({ ...s, exercises: s.exercises.map((e, k) => k === i ? { ...e, exerciseId: 'db_shoulder' } : e) }, true)
+    expect(a.exercises[i].reps).toEqual([8, 10]); expect(a.exercises[i].rest).toBe(120); expect(a.exercises[i].adapted).toBeTruthy()
+    expect(previewSwap(s, i, 'smith_ohp').reps).toEqual([6, 8])
+  })
+  it('empezar por el press inclinado convierte la banca en secundaria', () => {
+    const s = mk(1, 0)
+    const inc = s.exercises.findIndex(e => e.exerciseId === 'incline_db')
+    const started = { ...s, exercises: s.exercises.map((e, k) => k === inc ? { ...e, entries: e.entries.map((x, j) => j === 0 ? { ...x, kg: 30, reps: 10, rir: 2, done: true, doneAt: 1000 } : x) } : e) }
+    const a = adaptSession(started, true)
+    expect(a.exercises[0].exerciseId).toBe('bench')
+    expect(a.exercises[0].reps).toEqual([8, 10]); expect(a.exercises[0].rest).toBe(150)
+    expect(a.exercises[inc].reps).toEqual(s.exercises[inc].reps) // el ya empezado no se toca
+  })
+  it('la calistenia no se adapta y los tipos se clasifican bien', () => {
+    const s = mk(1, 0); expect(adaptSession({ ...s, exercises: [...s.exercises].reverse() }, false).exercises[0].reps).toEqual(s.exercises[s.exercises.length - 1].reps)
+    expect(exKind(getExercise('bench'))).toBe('heavy'); expect(exKind(getExercise('db_shoulder'))).toBe('compound'); expect(exKind(getExercise('lat_raise'))).toBe('isolation')
+  })
+  it('si cambia el rango, el peso se calcula con el 1RM estimado', () => {
+    const last = { reps: [8, 10], entries: [{ kg: 80, reps: 10, rir: 2, done: true }] } as any
+    expect(suggestNext(last, { reps: [6, 8], rir: 2 }, 'bench').kg).toBe(85)
+    expect(suggestNext(last, { reps: [8, 10], rir: 2 }, 'bench').kg).toBe(82.5)
+  })
+})

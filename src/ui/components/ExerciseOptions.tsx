@@ -1,29 +1,40 @@
-import { useState } from 'react'
-import { EXERCISES, MUSCLES, getExercise, swapOptions } from '../../domain/exercises'
+import { EXERCISES, MUSCLES, getExercise, swapOptions, type ExerciseDef } from '../../domain/exercises'
+import { KIND_LABEL, exKind } from '../../domain/prescription'
 
-/** Lista de variantes recomendadas + otros ejercicios del mismo músculo. */
-export function ExerciseOptions({ baseId, current, onPick }: { baseId: string; current: string; onPick: (id: string) => void }) {
+/**
+ * Opciones para cambiar un ejercicio: variantes recomendadas y TODOS los demás del mismo músculo,
+ * separados en multiarticulares y aislamiento. `preview` muestra cómo quedaría en la sesión.
+ */
+export function ExerciseOptions({ baseId, current, onPick, preview }: {
+  baseId: string; current: string; onPick: (id: string) => void; preview?: (id: string) => string
+}) {
   const { variants, others } = swapOptions(baseId, current)
-  const [showOthers, setShowOthers] = useState(false)
+  const bw = getExercise(baseId).bodyweight
+  const rest = others.filter(o => !!o.bodyweight === !!bw)
+  const muscle = MUSCLES.find(m => m.id === getExercise(baseId).primary)?.label.toLowerCase()
+  const groups: [string, ExerciseDef[]][] = [
+    ['Variantes recomendadas', variants],
+    [`Otros multiarticulares de ${muscle}`, rest.filter(o => exKind(o) !== 'isolation')],
+    [`Otros de aislamiento de ${muscle}`, rest.filter(o => exKind(o) === 'isolation')]
+  ]
   return (
     <>
-      <h3 className="small mt" style={{ marginBottom: '.3rem' }}>Variantes recomendadas</h3>
-      {variants.map(o => (
-        <button key={o.id} className="pick" onClick={() => onPick(o.id)}>
-          <b>{o.name}</b>{o.id === baseId && <span className="chip accent" style={{ marginLeft: 8 }}>original del plan</span>}
-          {o.tips && <div className="tiny muted">{o.tips}</div>}
-        </button>
+      {groups.filter(([, l]) => l.length).map(([title, list]) => (
+        <div key={title}>
+          <h3 className="small mt" style={{ marginBottom: '.3rem' }}>{title}</h3>
+          {list.map(o => (
+            <button key={o.id} className="pick" onClick={() => onPick(o.id)}>
+              <div className="row"><b className="grow">{o.name}</b>
+                {o.id === baseId ? <span className="chip accent">original del plan</span> : <span className="chip">{KIND_LABEL[exKind(o)]}</span>}</div>
+              {preview && <div className="tiny accent">{preview(o.id)}</div>}
+              {o.tips && title === 'Variantes recomendadas' && <div className="tiny muted">{o.tips}</div>}
+            </button>
+          ))}
+        </div>
       ))}
-      {others.length > 0 && (showOthers
-        ? <>
-            <h3 className="small mt" style={{ marginBottom: '.3rem' }}>Otros ejercicios de {MUSCLES.find(m => m.id === getExercise(baseId).primary)?.label.toLowerCase()}</h3>
-            {others.map(o => <button key={o.id} className="pick" onClick={() => onPick(o.id)}><b>{o.name}</b></button>)}
-          </>
-        : <button className="btn small ghost mt" onClick={() => setShowOthers(true)}>Ver más ejercicios de {MUSCLES.find(m => m.id === getExercise(baseId).primary)?.label.toLowerCase()} ({others.length})</button>)}
     </>
   )
 }
-
 
 /** Todos los ejercicios agrupados por músculo. */
 export function ExerciseByMuscle({ onPick }: { onPick: (id: string) => void }) {

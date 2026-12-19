@@ -77,6 +77,8 @@ export interface SessionExercise {
   note?: string
   /** peso que proponía la app al empezar la sesión */
   suggestedKg: number | null
+  /** explicación si las reps/descanso se han adaptado por cambio de ejercicio u orden */
+  adapted?: string
   entries: SetEntry[]
   comment?: string
 }

@@ -29,6 +29,14 @@ export function suggestNext(
     return { kg: top, text: `La última vez: ${reps}${unit}${top ? ` con ${top} kg de lastre` : ''}. Intenta sumar ${def.timed ? 'unos segundos' : '1 repetición'}.` }
   }
   const atTop = done.filter(e => e.kg === top)
+  // Rango distinto al de la última vez (cambio de ejercicio u orden): se convierte con el 1RM estimado.
+  const lastRange = last?.reps
+  if (!target.deload && lastRange && (lastRange[0] !== min || lastRange[1] !== max)) {
+    const e1rm = Math.max(...done.map(e => e.kg! * (1 + (e.reps! + (e.rir ?? 2)) / 30)))
+    const kg = roundLoad(e1rm / (1 + (max + target.rir) / 30), inc >= 2.5 ? 2.5 : inc)
+    const best = done.reduce((a, b) => (b.kg! * (1 + b.reps! / 30) > a.kg! * (1 + a.reps! / 30) ? b : a))
+    return { kg, text: `Hoy el rango es ${min}-${max} (la última vez ${lastRange[0]}-${lastRange[1]}). Por tu última serie (${best.kg}×${best.reps}), usa ~${kg} kg para ${max} reps dejando ${target.rir} en reserva.` }
+  }
   if (target.deload) {
     const kg = roundLoad(top * 0.9, inc || 2.5)
     return { kg, text: `Descarga: usa ~${kg} kg (un 10 % menos) y no te acerques al fallo.` }
